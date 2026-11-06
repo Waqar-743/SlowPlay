@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Forma — Architecture and interiors concept</title><desc id="desc">An original editorial architecture website with warm ivory typography and a geometric modern building.</desc>
+<defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DCD2C1"/><stop offset="1" stop-color="#B8A78D"/></linearGradient><linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E5DCCF"/><stop offset="1" stop-color="#D0C1AC"/></linearGradient><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#211F1B" opacity=".06"/></pattern></defs>
+<rect width="1200" height="900" fill="#F3EFE7"/>
+<g fill="#211F1B" font-family="Arial, Helvetica, sans-serif"><text x="64" y="60" font-size="25" letter-spacing="8">FORMA</text><g font-size="13"><text x="656" y="57">Selected works</text><text x="823" y="57">Our approach</text><text x="988" y="57">Studio</text><text x="1100" y="57">↗</text></g></g>
+<path d="M64 90H1136" stroke="#211F1B" stroke-opacity=".25"/>
+<g fill="#211F1B"><text x="64" y="140" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2">ARCHITECTURE / INTERIORS / HUMAN EXPERIENCE</text><text x="58" y="246" font-family="Georgia, 'Times New Roman', serif" font-size="105" letter-spacing="-5">Space,</text><text x="58" y="348" font-family="Georgia, 'Times New Roman', serif" font-size="105" letter-spacing="-5">with intention.</text></g>
+<g fill="#675F54" font-family="Arial, Helvetica, sans-serif" font-size="15"><text x="886" y="240">Thoughtful spaces.</text><text x="886" y="264">Enduring possibilities.</text><text x="886" y="288">A practice in the essential.</text></g>
+<g><rect x="64" y="394" width="1072" height="423" fill="#E7DDCE"/><circle cx="940" cy="489" r="49" fill="#BA4A24"/><path d="M64 693H1136V817H64Z" fill="url(#ground)"/><path d="M181 687L528 504L950 714L690 817H181Z" fill="#A89880" opacity=".35"/>
+<path d="M166 485L555 450L555 698L166 720Z" fill="url(#wall)"/><path d="M555 450L705 527L705 745L555 698Z" fill="#A5957B"/><path d="M166 485L316 413L705 527L555 450Z" fill="#ECE4D8"/>
+<path d="M282 516L389 506V706L282 713Z" fill="#211F1B"/><path d="M300 531L375 525V700L300 706Z" fill="#494238"/>
+<path d="M431 510L513 502V551L431 557Z" fill="#675F54"/><path d="M445 508V556M459 507V555M473 506V554M487 504V553M501 503V552" stroke="#C1B39D" stroke-width="5"/>
+<path d="M652 581L879 531V727L652 769Z" fill="#D6C8B3"/><path d="M879 531L1019 595V768L879 727Z" fill="#B4A286"/><path d="M652 581L799 514L1019 595L879 531Z" fill="#E7DCCC"/>
+<path d="M693 610L836 579V684L693 712Z" fill="#211F1B"/><path d="M710 607V708M730 603V704M750 598V700M770 594V696M790 589V691M810 585V687" stroke="#9B8C73" stroke-width="4"/>
+<path d="M544 729L648 754L648 770L544 745Z" fill="#BCAB91"/><path d="M525 743L648 770L648 787L525 760Z" fill="#CCBBA2"/><path d="M506 758L648 787L648 804L506 775Z" fill="#DACCBA"/>
+<path d="M85 769L147 753L210 771L148 788Z" fill="#B3A188"/><rect x="64" y="394" width="1072" height="423" fill="url(#grain)"/></g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#211F1B"><text x="64" y="851">01 / CASA DEL SILENZIO</text><text x="470" y="851">A quieter way of living.</text><text x="1000" y="851">VIEW PROJECT ↗</text></g>
+</svg>
