@@ -37,3 +37,18 @@ Filter Grid demonstrates category controls with counts and animated results. Gal
 - Eight explicit sample concepts; character images are identified as AI-generated still renders in their viewers.
 
 No claims about real clients, awards, testimonials, or measured business outcomes are included.
+
+## Landing page, collection navigation, and appearance update
+
+The user supplied a full React Bits landing-page screenshot and asked for its clarity, GitHub/explore actions, light/dark appearance, footer quality, and easier browsing to inform Framefolio. The screenshot was inspected and the official website and current source were reviewed. The following are references, not dependencies copied into Framefolio:
+
+- Hero: https://github.com/DavidHDev/react-bits/blob/main/src/components/landingnew/Hero/Hero.jsx
+- Catalog: https://reactbits.dev/get-started/index and https://github.com/DavidHDev/react-bits/blob/main/src/components/common/ComponentList.jsx
+- Appearance: https://github.com/DavidHDev/react-bits/blob/main/src/components/setup/color-mode.jsx
+- Footer: https://github.com/DavidHDev/react-bits/blob/main/src/components/landingnew/Footer/Footer.jsx and https://github.com/DavidHDev/react-bits/blob/main/src/components/landingnew/Footer/FooterWaves.jsx
+
+React Bits separates a clear product introduction from a searchable catalog. Its footer combines a closing CTA, link directory, and oversized geometric wordmark. Its theme is stored and expressed through a data-theme attribute. Framefolio adapts these ideas to a personal portfolio without copying the component-library positioning, green/blue/purple artwork, source, or footer effect.
+
+Framefolio’s resulting design includes a direct description of all four disciplines, actual-project preview collage, Explore and verified GitHub-profile actions, desktop and mobile collection directories, search/sort/layout controls, a custom orbital footer composition, and persistent system/light/dark appearance. GitHub is the connected user’s public profile, not a claim that this Site has a public GitHub source repository.
+
+Browser preview permission was declined for both the published origin and local preview during this update. Validation therefore used offline document/event simulation, CSS parsing, asset existence, source review, and contrast calculations. A rendered layout review is not claimed. See VERIFICATION.md.
