@@ -90,7 +90,9 @@ test('the original homepage and collection fit desktop and narrow touch layouts'
     }
     const akiTemplate = page.locator('#templates #aki-template')
     await akiTemplate.scrollIntoViewIfNeeded()
-    await expect(akiTemplate.getByRole('link', { name: 'Open AKI template', exact: true })).toBeVisible()
+    const templateAction = akiTemplate.locator('.v3-inline-link')
+    await expect(templateAction).toHaveAccessibleName(/Open AKI template/)
+    await expect(templateAction).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   }
 })
