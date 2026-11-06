@@ -3,9 +3,9 @@
   const find = slug => projects.find(project => project.slug === slug);
   const url = project => project.destinationUrl || `project.html?project=${encodeURIComponent(project.slug)}`;
   const spotlight = [
-    {slug:'forma', note:'An exercise in considered space, warm materials, and an unhurried first impression.'},
-    {slug:'orbit', note:'Expressive typography meets orbital forms. A study in making the first screen feel alive.'},
-    {slug:'pebble', note:'Soft shapes and tactile materials turn a small idea into a character with its own point of view.'}
+    {slug:'arcade', note:'Take Island Drift for a spin, or play a best-of-five Rock Paper Scissors match.'},
+    {slug:'grotto', note:'Flowing water and layered soundscapes turn a first screen into a place to spend time.'},
+    {slug:'kharpocho', note:'Follow the mountain ridge, orbit the fort, and discover the landscape from a new angle.'}
   ];
   const tabs = [...document.querySelectorAll('[data-spotlight]')];
   function showSpotlight(index) {

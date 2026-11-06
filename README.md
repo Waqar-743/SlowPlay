@@ -1,20 +1,20 @@
 # Framefolio
 
-A home for six existing SlowPlay experiences. Each keeps its own source, artwork, styles and runtime under `projects/`, and opens from a searchable, filterable gallery.
+The original Framefolio site is the primary website at `/`. Its collection contains five working projects alongside eight clearly labeled design samples. AKI appears in the Templates section and opens its own experience; it does not replace the homepage.
 
-| Project | Source folder | Published path |
+| Experience | Source | URL |
 | --- | --- | --- |
-| Framefolio gallery | `apps/framefolio` | `/` |
-| Original Framefolio Studio gallery and eight sample concepts | `projects/framefolio-original` | `/projects/framefolio-original/` |
-| AKI autumn landscape | `projects/aki` | `/projects/aki/` |
-| Grotto focus and soundscapes | `projects/grotto` | `/projects/grotto/` |
-| Skardu mountain landscape | `projects/skardu` | `/projects/skardu/` |
-| SlowPlay Arcade, Island Drift and Rock Paper Scissors | `projects/arcade` | `/projects/arcade/` |
-| Kharpocho 3D explorer | `projects/kharpocho` | `/projects/kharpocho/` |
+| Framefolio primary website | `apps/framefolio` | `/` |
+| Framefolio sample previews | `apps/framefolio/site/project.html` | `/project.html?project=forma` and other sample slugs |
+| AKI template | `projects/aki` | `/projects/aki/` |
+| Grotto | `projects/grotto` | `/projects/grotto/` |
+| Skardu | `projects/skardu` | `/projects/skardu/` |
+| SlowPlay Arcade | `projects/arcade` | `/projects/arcade/` |
+| Kharpocho Explorer | `projects/kharpocho` | `/projects/kharpocho/` |
 
 ## Run and verify
 
-Use Node 22.12 or newer. Install once at the repository root:
+Use Node 22.12 or newer, and install once at the repository root.
 
 ```sh
 npm ci
@@ -22,24 +22,25 @@ npm run build
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/`. `npm run dev` builds the complete collection and serves it. For rapid editing of one experience, use `npm run dev --workspace @framefolio/home` (or `@framefolio/aki`, `@framefolio/grotto`, etc.); the root preview is needed for cross-project navigation.
+Open `http://127.0.0.1:4173/`. The root build first compiles Framefolio, copies its output to `dist/`, and then adds the five project builds under `dist/projects/`. The AKI build never writes the primary `dist/index.html`.
 
 ```sh
 npm run lint
+npm run typecheck --workspace @framefolio/home
 npm test
 npx playwright install chromium
 npm run test:e2e
 ```
 
-The central browser runner tests the gallery, all project routes and assets, AKI and Grotto interactions, and the arcade regression suites. Skardu's inherited AKI test file is retained for provenance but does not describe its new artwork; the integration suite verifies Skardu's real controls instead. Browser evidence is ignored under `test-results/` and `playwright-report/`.
+Browser tests check the native Framefolio collection, Templates/AKI navigation, responsive layouts, real project assets, original sample details and theme preferences, plus the retained AKI, Grotto and arcade regressions. Skardu's inherited AKI test file remains for provenance; integration checks exercise Skardu's actual controls. Evidence is ignored under `test-results/` and `playwright-report/`.
 
-## Hosting and routing
+## Hosting
 
-Vercel uses `vercel.json`: repository root, `npm ci`, `npm run build`, static output `dist`. `SITE_BASE` defaults to `/` and must remain unset on Vercel. Each project builds as a separate static document. Trailing-slash paths and existing arcade hash routes work without an SPA catch-all rewrite. Unknown paths should return 404.
+Vercel uses repository-root `vercel.json`: `npm ci`, `npm run build`, static output `dist`. `SITE_BASE` defaults to `/` and must be unset for Vercel. Root HTML is Framefolio; each working project has its own document and return link. The old nested Framefolio gallery URL redirects to the primary website. Arcade hash routes remain supported.
 
-GitHub Pages uses the workflow in `.github/workflows/deploy.yml`, with `SITE_BASE=/SlowPlay/`. Pull requests verify both the Vercel root build and Pages-prefixed routes. Only a successful main-branch workflow publishes Pages; a PR does not replace production.
+GitHub Pages uses the same primary site with `SITE_BASE=/SlowPlay/`. The workflow verifies both URL layouts; only `main` publishes Pages.
 
-To check the Pages build locally in PowerShell:
+To test Pages locally in PowerShell:
 
 ```powershell
 $env:SITE_BASE='/SlowPlay/'
@@ -48,14 +49,12 @@ npm run test:e2e -- --project=framefolio
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/SlowPlay/`. Clear `SITE_BASE` before building for Vercel. A Vercel preview can be checked with `QA_ORIGIN=https://the-preview-host` and the `framefolio` browser project, provided deployment protection permits access.
+Open `http://127.0.0.1:4173/SlowPlay/`. Clear `SITE_BASE` before building for Vercel.
 
-## Preserved projects and branches
+## Preserved source
 
-`projects/manifest.json` records exact snapshot SHAs and how all eight original branches relate to the six projects. Existing branch refs are unchanged. The arcade comes from its latest complete main-branch snapshot immediately before it was removed for AKI; it already includes both Island Drift branches. The scenery-focus branch was already merged into main. Kharpocho is imported from its nested explorer subtree, without duplicating that branch's AKI copy. The separate `framefolio` branch appeared in a final refresh and is retained as Framefolio Studio, including its original sample concepts. Its authored static pages are under `site/`; its React footer and Tailwind styles rebuild from source. The historical package manifest and lock remain alongside the workspace package for provenance.
+`projects/manifest.json` records the original Framefolio homepage SHA and exact project snapshot SHAs, including how all eight original branches relate to these sources. Existing branch refs remain intact. The arcade snapshot includes both Island Drift branches and the later Rock Paper Scissors game. Kharpocho comes from its explorer subtree. The scenery-focus change was already merged into the retained AKI source.
 
-Project READMEs, artwork provenance, research and license notices remain alongside their code. The root workspace lock replaces individual package locks. Three.js versions remain separate where required. Build paths, package names and Kharpocho's formerly root-relative asset URLs were adapted for the collection. Generated build outputs are ignored.
+Framefolio's authored static files are under `apps/framefolio/site/`; its React footer and Tailwind styles rebuild from source. Historical README/package manifests remain alongside the workspace files. The original Sites hosting identity is not reused. The previous derivative gallery is removed from the deployed source so it cannot override Framefolio.
 
-Kharpocho downloads retain the original project archive for provenance; current integrated source is in this repository. Grotto's reference-derived artwork retains its original attribution and licensing caveats. Do not remove these notices when redistributing assets.
-
-See `docs/deployment-audit.md` for verified production state and remaining deployment limits.
+Project READMEs, research, artwork provenance and license notices remain beside their code. Kharpocho's download archive is the original snapshot; current integrated source is in this repository. Grotto's reference-derived artwork retains its attribution and licensing caveats.

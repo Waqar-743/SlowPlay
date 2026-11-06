@@ -45,7 +45,4 @@ writeFileSync(robotsPath, readFileSync(robotsPath, 'utf8').split('\n').filter(li
 const sitemapPath = path.join(output, 'sitemap.xml')
 writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/framefolio-atelier-1106\.waqaruwaqar778\.chatgpt\.site[^<]*<\/loc>\s*<\/url>/g, ''))
 
-const previewPath = path.join(output, 'project.html')
-const homeLink = `<a href="${base}" aria-label="Back to Framefolio" title="Back to Framefolio" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none">←</a>`
-writeFileSync(previewPath, readFileSync(previewPath, 'utf8').replace('</body>', `${homeLink}</body>`))
-console.log('Built the preserved Framefolio Studio gallery, footer, and preview pages.')
+console.log('Built the Framefolio homepage, interactive project collection, footer, and sample previews.')

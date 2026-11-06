@@ -39,7 +39,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
         if: matrix.suite == 'framefolio'
-      - run: npm run typecheck --workspace @framefolio/framefolio-original
+      - run: npm run typecheck --workspace @framefolio/home
         if: matrix.suite == 'framefolio'
       - run: npm test
         if: matrix.suite == 'framefolio'

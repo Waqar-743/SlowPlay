@@ -9,7 +9,7 @@
   label.htmlFor = 'project-switcher'; label.textContent = 'Browse projects';
   const select = document.createElement('select');
   select.id = 'project-switcher';
-  [...new Set(['Websites', 'Hero Sections', 'Templates', '3D Characters', ...projects.map(project => project.category)])].filter(category => projects.some(project => project.category === category)).forEach(category => {
+  [...new Set(['Websites', 'Hero Sections', 'Templates', '3D Characters', '3D Experiences', ...projects.map(project => project.category)])].filter(category => projects.some(project => project.category === category)).forEach(category => {
     const group = document.createElement('optgroup'); group.label = category;
     projects.filter(project => project.category === category).forEach(project => {
       const option = document.createElement('option'); option.value = project.slug; option.textContent = project.title; option.selected = project.slug === slug; group.append(option);

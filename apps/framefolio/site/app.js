@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const projects = window.FRAMEFOLIO_PROJECTS;
-  const categories = ['All work', 'Websites', 'Hero Sections', 'Templates', '3D Characters'];
-  const categorySlugs = ['all', 'websites', 'hero-sections', 'templates', '3d-characters'];
+  const categories = ['All work', 'Websites', 'Hero Sections', 'Templates', '3D Characters', '3D Experiences'];
+  const categorySlugs = ['all', 'websites', 'hero-sections', 'templates', '3d-characters', '3d-experiences'];
   const grid = document.querySelector('#project-grid');
   const search = document.querySelector('#search');
   const sort = document.querySelector('#sort');
@@ -58,6 +58,8 @@
     mobileDirectory.append(link);
   });
   document.querySelectorAll('[data-project-count]').forEach(element => { element.textContent = String(projects.length).padStart(2, '0'); });
+  document.querySelectorAll('[data-sample-count]').forEach(element => { element.textContent = String(projects.filter(project => project.concept).length); });
+  document.querySelectorAll('[data-live-count]').forEach(element => { element.textContent = String(projects.filter(project => !project.concept).length); });
   document.querySelectorAll('[data-category-link]').forEach(link => {
     const index = categories.indexOf(link.dataset.categoryLink);
     if (index >= 0) link.href = `?category=${categorySlugs[index]}#collection`;
@@ -101,6 +103,8 @@
     results.forEach((project, index) => {
       const article = document.createElement('article');
       article.className = 'project-card';
+      article.dataset.projectSlug = project.slug;
+      article.dataset.testid = 'project-card';
       article.style.animationDelay = `${Math.min(index * 30, 150)}ms`;
       const number = String(projects.indexOf(project) + 1).padStart(2, '0');
       article.innerHTML = `<a href="${escape(projectURL(project))}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">

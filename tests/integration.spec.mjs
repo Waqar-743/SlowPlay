@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const internalFailures = new WeakMap()
+const galleryCards = page => page.locator('#project-grid article.project-card')
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -29,47 +30,92 @@ async function decodedImages(page, selector = 'img') {
   expect(await page.locator(selector).evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true)
 }
 
-test('Framefolio shows the collection, searches projects and filters categories', async ({ page }) => {
-  await page.goto('./')
+async function expectFramefolioHome(page) {
   await expect(page).toHaveTitle(/Framefolio/i)
-  const cards = page.getByRole('article')
-  await expect(cards).toHaveCount(6)
+  await expect(page.locator('#hero-title')).toHaveText(/Websites, templates,.*and 3D characters/)
+  await expect(page.locator('.hero')).toHaveCount(0)
+  await expect(galleryCards(page)).toHaveCount(13)
+}
+
+test('original Framefolio is the homepage, searches all projects and includes AKI under Templates', async ({ page, baseURL }) => {
+  await page.goto('./')
+  await expectFramefolioHome(page)
   await decodedImages(page)
-  const search = page.getByRole('searchbox', { name: 'Search projects' })
+  const cards = galleryCards(page)
+  const search = page.getByRole('searchbox', { name: 'Search the collection' })
   await search.fill('Grotto')
   await expect(cards).toHaveCount(1)
-  await expect(cards).toContainText(/Grotto/i)
+  await expect(cards).toContainText('Grotto')
   await search.fill('no-project-has-this-name')
   await expect(cards).toHaveCount(0)
+  await expect(page.locator('#empty-state')).toBeVisible()
   await search.fill('')
-  await expect(cards).toHaveCount(6)
-  const filters = page.getByRole('group', { name: 'Filter projects' })
-  const category = filters.getByRole('button').nth(1)
-  await category.click()
-  await expect(category).toHaveAttribute('aria-pressed', 'true')
-  await expect.poll(() => cards.count()).toBeGreaterThan(0)
-  expect(await cards.count()).toBeLessThan(6)
-  await filters.getByRole('button').first().click()
-  await expect(cards).toHaveCount(6)
+  await expect(cards).toHaveCount(13)
+  const templatesFilter = page.locator('#category-navigation').getByRole('button', { name: 'Show Templates', exact: true })
+  await templatesFilter.click()
+  await expect(templatesFilter).toHaveAttribute('aria-pressed', 'true')
+  await expect(cards).toHaveCount(3)
+  const akiCard = cards.filter({ has: page.getByRole('heading', { name: 'AKI', exact: true }) })
+  await expect(akiCard).toHaveCount(1)
+  await expect(akiCard.locator('.project-category')).toHaveText('Templates')
+  const akiURL = new URL('projects/aki/', baseURL).href
+  expect(new URL(await akiCard.getByRole('link').getAttribute('href'), page.url()).href).toBe(akiURL)
+  await page.locator('#category-navigation').getByRole('button', { name: 'Show All work', exact: true }).click()
+  await expect(cards).toHaveCount(13)
+  const akiTemplate = page.locator('#templates #aki-template')
+  await akiTemplate.scrollIntoViewIfNeeded()
+  await expect(akiTemplate).toBeVisible()
+  await expect(akiTemplate).toContainText('AKI')
+  const templateLink = akiTemplate.getByRole('link', { name: 'Open AKI template in a new tab', exact: true })
+  await expect(templateLink).toBeVisible()
+  expect(new URL(await templateLink.getAttribute('href'), page.url()).href).toBe(akiURL)
 })
 
-test('Framefolio fits desktop and narrow touch layouts with reachable project links', async ({ page }) => {
+test('the original homepage and collection fit desktop and narrow touch layouts', async ({ page }) => {
   await page.goto('./')
+  await expectFramefolioHome(page)
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(viewport)
-    await expect(page.getByRole('searchbox', { name: 'Search projects' })).toBeVisible()
+    await expect(page.getByRole('searchbox', { name: 'Search the collection' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-    const cards = page.getByRole('article')
-    await expect(cards).toHaveCount(6)
+    const cards = galleryCards(page)
+    await expect(cards).toHaveCount(13)
     for (const card of await cards.all()) {
-      const link = card.getByRole('link').first()
+      const link = card.getByRole('link')
       await link.scrollIntoViewIfNeeded()
       await expect(link).toBeVisible()
       const box = await link.boundingBox()
       expect(box.width).toBeGreaterThanOrEqual(44)
       expect(box.height).toBeGreaterThanOrEqual(44)
     }
+    const akiTemplate = page.locator('#templates #aki-template')
+    await akiTemplate.scrollIntoViewIfNeeded()
+    await expect(akiTemplate.getByRole('link', { name: 'Open AKI template', exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   }
+})
+
+test('original sample previews retain theme controls and relative query routing at the main root', async ({ page, baseURL }) => {
+  await page.goto('./')
+  await expectFramefolioHome(page)
+  const previousTheme = await page.locator('html').getAttribute('data-theme')
+  const nextTheme = previousTheme === 'dark' ? 'light' : 'dark'
+  await page.locator('[data-theme-toggle]').first().click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme)
+  const detailLink = page.locator('a[href="project.html?project=forma"]').first()
+  expect(await detailLink.getAttribute('href')).toBe('project.html?project=forma')
+  // Native gallery links open new tabs; resolve their actual relative destination here.
+  await page.goto(new URL(await detailLink.getAttribute('href'), page.url()).href)
+  await expect(page).toHaveURL(new URL('project.html?project=forma', baseURL).href)
+  await expect(page.locator('#project-title')).toHaveText('Forma Studio')
+  await expect(page.locator('#preview .demo-forma')).toBeVisible()
+  await expect(page.locator('#project-category')).toHaveText('WEBSITES / SAMPLE CONCEPT')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme)
+  await expect(page.getByLabel('Browse projects')).toBeVisible()
+  await decodedImages(page)
+  await page.locator('.viewer-header .wordmark').click()
+  await expect(page).toHaveURL(baseURL)
+  await expectFramefolioHome(page)
 })
 
 for (const project of [
@@ -78,14 +124,17 @@ for (const project of [
   { slug: 'skardu', heading: /Some places.*stay with you/ },
   { slug: 'arcade', heading: /A little play/ },
   { slug: 'kharpocho' },
-  { slug: 'framefolio-original', heading: /Websites, templates,.*and 3D characters/ },
 ]) {
-  test(`${project.slug} opens from the gallery, loads its real assets and returns home`, async ({ page, baseURL }) => {
+  test(`${project.slug} has a direct gallery destination, loads real assets and returns to Framefolio`, async ({ page, baseURL }) => {
     if (project.slug === 'kharpocho') await page.setViewportSize({ width: 640, height: 480 })
     await page.goto('./')
+    await expectFramefolioHome(page)
     const destination = new URL(`projects/${project.slug}/`, baseURL).href
-    const link = page.locator(`a[href="${new URL(destination).pathname}"]`).first()
-    await link.click()
+    const link = page.locator(`#project-grid a[href="projects/${project.slug}/"]`)
+    await expect(link).toHaveCount(1)
+    const actualURL = new URL(await link.getAttribute('href'), page.url()).href
+    expect(actualURL).toBe(destination)
+    await page.goto(actualURL)
     await expect(page).toHaveURL(destination)
     if (project.heading) await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.heading)
     if (project.slug === 'kharpocho') {
@@ -118,29 +167,8 @@ for (const project of [
       await page.keyboard.press('Escape')
       await expect(page.getByRole('button', { name: 'Enter the scenery', exact: true })).toBeFocused()
     }
-    if (project.slug === 'framefolio-original') {
-      const originalCards = page.locator('#project-grid article.project-card')
-      await expect(originalCards).toHaveCount(8)
-      await page.locator('#search').fill('Forma')
-      await expect(originalCards).toHaveCount(1)
-      await expect(originalCards).toContainText('Forma Studio')
-      await page.locator('#search').fill('')
-      await expect(originalCards).toHaveCount(8)
-      const previousTheme = await page.locator('html').getAttribute('data-theme')
-      await page.locator('[data-theme-toggle]').first().click()
-      await expect(page.locator('html')).toHaveAttribute('data-theme', previousTheme === 'dark' ? 'light' : 'dark')
-      const detailLink = page.locator('a[href="project.html?project=forma"]').first()
-      expect(await detailLink.getAttribute('href')).toBe('project.html?project=forma')
-      await page.goto(new URL(await detailLink.getAttribute('href'), page.url()).href)
-      await expect(page).toHaveURL(new URL('project.html?project=forma', destination).href)
-      await expect(page.locator('#project-title')).toHaveText('Forma Studio')
-      await expect(page.locator('#preview .demo-forma')).toBeVisible()
-      await expect(page.locator('#project-category')).toHaveText('WEBSITES / SAMPLE CONCEPT')
-      await expect(page.getByLabel('Browse projects')).toBeVisible()
-      await decodedImages(page)
-    }
     await page.getByRole('link', { name: 'Back to Framefolio', exact: true }).click()
     await expect(page).toHaveURL(baseURL)
-    await expect(page.getByRole('article')).toHaveCount(6)
+    await expectFramefolioHome(page)
   })
 }
