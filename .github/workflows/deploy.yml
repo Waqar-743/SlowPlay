@@ -1,78 +1,70 @@
-name: Deploy AKI hero
-
+name: Verify Framefolio and deploy Pages
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
+  group: framefolio-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - base: /
+            suite: all
+          - base: /SlowPlay/
+            suite: routes
+    env:
+      SITE_BASE: ${{ matrix.base }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Check application
-        run: npm run lint
-
-      - name: Install browser
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+        if: matrix.suite == 'all'
+      - run: npm run build
+      - name: Install Chromium
         timeout-minutes: 5
-        run: |
-          if [ -f /etc/apt/apt-mirrors.txt ]; then
-            sudo sed -i 's|http://azure\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/apt-mirrors.txt
-          fi
-          printf '%s\n' 'Acquire::Retries "2";' 'Acquire::http::Timeout "30";' 'Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-browser-downloads > /dev/null
-          npx playwright install --with-deps chromium
-
-      - name: Verify hero
+        run: npx playwright install --with-deps chromium
+      - name: Verify all experiences
+        if: matrix.suite == 'all'
         run: npm run test:e2e
-        env:
-          HERO_QA_DIR: test-results/hero
-
-
-      - name: Setup Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+      - name: Verify Pages routes and assets
+        if: matrix.suite == 'routes'
+        run: npm run test:e2e -- --project=framefolio
+      - uses: actions/upload-artifact@v4
+        if: failure()
         with:
-          path: './dist'
-
+          name: browser-evidence-${{ matrix.suite }}
+          path: |
+            test-results/
+            playwright-report/
+      - uses: actions/upload-pages-artifact@v3
+        if: matrix.suite == 'routes' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4

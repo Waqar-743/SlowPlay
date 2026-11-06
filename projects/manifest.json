@@ -1,0 +1,15 @@
+{
+  "repository": "Waqar-743/SlowPlay",
+  "projects": [
+    { "slug": "aki", "ref": "main", "sha": "a4d659c57a63a5c200f28aec3e2ce5cc0a5e6d9a" },
+    { "slug": "grotto", "ref": "codex/grotto-hero", "sha": "8f2a0c400a2ce74602a8af2d66d980d8285df52b" },
+    { "slug": "skardu", "ref": "codex/skardu-mountain-hero", "sha": "159acbcd092497801ceb184389763e26ea261311" },
+    { "slug": "arcade", "ref": "main (latest arcade before removal)", "sha": "51f4173c5d1816cb0ca36c5d06b4823ca9b753e9" },
+    { "slug": "kharpocho", "ref": "kharpocho/immersive-360", "sha": "598693e5969f2089d9b2fd5921883e52f6b5557f", "sourceDirectory": "kharpocho-explorer" }
+  ],
+  "incorporatedBranches": [
+    { "ref": "fix/scenery-return-focus", "sha": "75d62d6d1fda4184b0e599ca0e9c37a7feb35892", "project": "aki", "note": "Already merged; identical tree to main." },
+    { "ref": "codex/island-drift-arcade", "sha": "cc16fc8e9cc754fdb821f57411eb93a8122cdea9", "project": "arcade" },
+    { "ref": "codex/island-drift-close-camera", "sha": "ffe705961a2a0c266d5c9ab3919f3f4c2ec0d349", "project": "arcade", "note": "Both arcade branches are incorporated in the retained later arcade snapshot." }
+  ]
+}

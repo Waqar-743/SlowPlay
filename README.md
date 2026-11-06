@@ -1,43 +1,60 @@
-# AKI — A moment apart
+# Framefolio
 
-A single cinematic Japanese autumn hero built with React and Vite. Original generated artwork shows a seated samurai beneath a crimson maple, Mount Fuji, atmospheric mountain layers and a grassy hillside. Typography and every control are real HTML.
+A home for five existing SlowPlay experiences. Each keeps its own source, artwork, styles and runtime under `projects/`, and opens from a searchable, filterable gallery.
 
-Run `npm ci` and `npm run dev`. The deployment base is `/SlowPlay/` for [GitHub Pages](https://waqar-743.github.io/SlowPlay/).
+| Project | Source folder | Published path |
+| --- | --- | --- |
+| Framefolio gallery | `apps/framefolio` | `/` |
+| AKI autumn landscape | `projects/aki` | `/projects/aki/` |
+| Grotto focus and soundscapes | `projects/grotto` | `/projects/grotto/` |
+| Skardu mountain landscape | `projects/skardu` | `/projects/skardu/` |
+| SlowPlay Arcade, Island Drift and Rock Paper Scissors | `projects/arcade` | `/projects/arcade/` |
+| Kharpocho 3D explorer | `projects/kharpocho` | `/projects/kharpocho/` |
 
-## Controls
+## Run and verify
 
-- **Enter the scenery / Scenery view:** hides the interface. **Exit scenery** or **Escape** returns, restoring keyboard focus to the button that opened the scenery.
-- **Set the mood / wind control:** opens the native settings dialog. Adjust wind from calm to gusts, select daylight or dusk, and pause or resume.
-- **Daylight / Dusk:** switches the complete painted lighting environment, with matching leaf and grass shading.
-- **Pause / Resume:** freezes or resumes leaves, grass, haze and pointer parallax.
-- Move a mouse nearby to brush leaves aside. Buttons have magnetic hover, underline and press feedback.
-- Tab, Shift+Tab, Enter, Space and the range input's arrow/Home/End keys work with native controls.
+Use Node 22.12 or newer. Install once at the repository root:
 
-Wind and time of day are saved locally. No accounts, remote APIs, audio, analytics or additional pages are included.
+```sh
+npm ci
+npm run build
+npm run preview
+```
 
-## Motion and performance
-
-`src/motion.js` owns one imperative animation loop, outside React render cycles. Individual leaves have distinct depth, size, drift, rotation and flutter. Foreground grass and two haze layers move independently. Mouse parallax is smoothed; nearby leaves react to the pointer.
-
-Desktop uses 52 leaves and 240 grass blades at up to 60 frames/second, with canvas pixel ratio capped at 1.6. Narrow/coarse-pointer layouts use 25 leaves, 110 blades, a 30-frame limit and ratio capped at 1.25. Portrait artwork is selected by aspect ratio rather than cropping the samurai from the wide scene.
-
-Reduced-motion preferences start the scene paused and remove text/hover transitions and parallax. Explicit Play can enable ambient motion for the visit. Hidden documents cancel rendering and resume with a fresh time step. ResizeObserver preserves scene sizing, and cleanup cancels animation, observers and event listeners.
-
-## Artwork and fonts
-
-The four paintings and one transparent maple leaf were generated with the built-in image-generation tool, reviewed, then optimized to WebP. The wide and portrait daylight scenes each have a matching dusk companion. All runtime artwork is under `public/art/`; [generation prompts](public/art/GENERATION.md) describe the complete prompt set. The code and paintings are original; the [reference video](https://x.com/sucodeee/status/2111851097551782252) informed composition and mood.
-
-Cormorant Garamond and DM Sans are self-hosted in `public/fonts/`, with their SIL Open Font License notices. Interface icons and the fallback leaf silhouettes are custom vector artwork; generated leaf sprites are cached once for efficient rendering.
-
-## Verify
+Open `http://127.0.0.1:4173/`. `npm run dev` builds the complete collection and serves it. For rapid editing of one experience, use `npm run dev --workspace @framefolio/home` (or `@framefolio/aki`, `@framefolio/grotto`, etc.); the root preview is needed for cross-project navigation.
 
 ```sh
 npm run lint
-npm run build
+npm test
 npx playwright install chromium
 npm run test:e2e
 ```
 
-Local browser checks default to installed Google Chrome; CI uses bundled Chromium. `HERO_QA_URL` can target a published URL, and `HERO_QA_DIR` selects the evidence directory. Tests check assets, HTML controls, actual canvas motion, pointer interaction, wind/daylight/pause, focus and immersive exit, six layouts, reduced motion and simulated document visibility.
+The central browser runner tests the gallery, all project routes and assets, AKI and Grotto interactions, and the arcade regression suites. Skardu's inherited AKI test file is retained for provenance but does not describe its new artwork; the integration suite verifies Skardu's real controls instead. Browser evidence is ignored under `test-results/` and `playwright-report/`.
 
-The previous arcade source and assets have been removed from this project. Earlier versions remain recoverable through Git history.
+## Hosting and routing
+
+Vercel uses `vercel.json`: repository root, `npm ci`, `npm run build`, static output `dist`. `SITE_BASE` defaults to `/` and must remain unset on Vercel. Each project builds as a separate static document. Trailing-slash paths and existing arcade hash routes work without an SPA catch-all rewrite. Unknown paths should return 404.
+
+GitHub Pages uses the workflow in `.github/workflows/deploy.yml`, with `SITE_BASE=/SlowPlay/`. Pull requests verify both the Vercel root build and Pages-prefixed routes. Only a successful main-branch workflow publishes Pages; a PR does not replace production.
+
+To check the Pages build locally in PowerShell:
+
+```powershell
+$env:SITE_BASE='/SlowPlay/'
+npm run build
+npm run test:e2e -- --project=framefolio
+npm run preview
+```
+
+Open `http://127.0.0.1:4173/SlowPlay/`. Clear `SITE_BASE` before building for Vercel. A Vercel preview can be checked with `QA_ORIGIN=https://the-preview-host` and the `framefolio` browser project, provided deployment protection permits access.
+
+## Preserved projects and branches
+
+`projects/manifest.json` records exact snapshot SHAs and how all seven original branches relate to the five projects. Existing branch refs are unchanged. The arcade comes from its latest complete main-branch snapshot immediately before it was removed for AKI; it already includes both Island Drift branches. The scenery-focus branch was already merged into main. Kharpocho is imported from its nested explorer subtree, without duplicating that branch's AKI copy.
+
+Project READMEs, artwork provenance, research and license notices remain alongside their code. The root workspace lock replaces individual package locks. Three.js versions remain separate where required. Build paths, package names and Kharpocho's formerly root-relative asset URLs were adapted for the collection. Generated build outputs are ignored.
+
+Kharpocho downloads retain the original project archive for provenance; current integrated source is in this repository. Grotto's reference-derived artwork retains its original attribution and licensing caveats. Do not remove these notices when redistributing assets.
+
+See `docs/deployment-audit.md` for verified production state and remaining deployment limits.
