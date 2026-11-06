@@ -33,7 +33,7 @@ test('Framefolio shows the collection, searches projects and filters categories'
   await page.goto('./')
   await expect(page).toHaveTitle(/Framefolio/i)
   const cards = page.getByRole('article')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
   await decodedImages(page)
   const search = page.getByRole('searchbox', { name: 'Search projects' })
   await search.fill('Grotto')
@@ -42,15 +42,15 @@ test('Framefolio shows the collection, searches projects and filters categories'
   await search.fill('no-project-has-this-name')
   await expect(cards).toHaveCount(0)
   await search.fill('')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
   const filters = page.getByRole('group', { name: 'Filter projects' })
   const category = filters.getByRole('button').nth(1)
   await category.click()
   await expect(category).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(() => cards.count()).toBeGreaterThan(0)
-  expect(await cards.count()).toBeLessThan(5)
+  expect(await cards.count()).toBeLessThan(6)
   await filters.getByRole('button').first().click()
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
 })
 
 test('Framefolio fits desktop and narrow touch layouts with reachable project links', async ({ page }) => {
@@ -60,7 +60,7 @@ test('Framefolio fits desktop and narrow touch layouts with reachable project li
     await expect(page.getByRole('searchbox', { name: 'Search projects' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     const cards = page.getByRole('article')
-    await expect(cards).toHaveCount(5)
+    await expect(cards).toHaveCount(6)
     for (const card of await cards.all()) {
       const link = card.getByRole('link').first()
       await link.scrollIntoViewIfNeeded()
@@ -78,6 +78,7 @@ for (const project of [
   { slug: 'skardu', heading: /Some places.*stay with you/ },
   { slug: 'arcade', heading: /A little play/ },
   { slug: 'kharpocho' },
+  { slug: 'framefolio-original', heading: /Websites, templates,.*and 3D characters/ },
 ]) {
   test(`${project.slug} opens from the gallery, loads its real assets and returns home`, async ({ page, baseURL }) => {
     if (project.slug === 'kharpocho') await page.setViewportSize({ width: 640, height: 480 })
@@ -117,8 +118,29 @@ for (const project of [
       await page.keyboard.press('Escape')
       await expect(page.getByRole('button', { name: 'Enter the scenery', exact: true })).toBeFocused()
     }
+    if (project.slug === 'framefolio-original') {
+      const originalCards = page.locator('#project-grid article.project-card')
+      await expect(originalCards).toHaveCount(8)
+      await page.locator('#search').fill('Forma')
+      await expect(originalCards).toHaveCount(1)
+      await expect(originalCards).toContainText('Forma Studio')
+      await page.locator('#search').fill('')
+      await expect(originalCards).toHaveCount(8)
+      const previousTheme = await page.locator('html').getAttribute('data-theme')
+      await page.locator('[data-theme-toggle]').first().click()
+      await expect(page.locator('html')).toHaveAttribute('data-theme', previousTheme === 'dark' ? 'light' : 'dark')
+      const detailLink = page.locator('a[href="project.html?project=forma"]').first()
+      expect(await detailLink.getAttribute('href')).toBe('project.html?project=forma')
+      await page.goto(new URL(await detailLink.getAttribute('href'), page.url()).href)
+      await expect(page).toHaveURL(new URL('project.html?project=forma', destination).href)
+      await expect(page.locator('#project-title')).toHaveText('Forma Studio')
+      await expect(page.locator('#preview .demo-forma')).toBeVisible()
+      await expect(page.locator('#project-category')).toHaveText('WEBSITES / SAMPLE CONCEPT')
+      await expect(page.getByLabel('Browse projects')).toBeVisible()
+      await decodedImages(page)
+    }
     await page.getByRole('link', { name: 'Back to Framefolio', exact: true }).click()
     await expect(page).toHaveURL(baseURL)
-    await expect(page.getByRole('article')).toHaveCount(5)
+    await expect(page.getByRole('article')).toHaveCount(6)
   })
 }

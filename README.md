@@ -1,10 +1,11 @@
 # Framefolio
 
-A home for five existing SlowPlay experiences. Each keeps its own source, artwork, styles and runtime under `projects/`, and opens from a searchable, filterable gallery.
+A home for six existing SlowPlay experiences. Each keeps its own source, artwork, styles and runtime under `projects/`, and opens from a searchable, filterable gallery.
 
 | Project | Source folder | Published path |
 | --- | --- | --- |
 | Framefolio gallery | `apps/framefolio` | `/` |
+| Original Framefolio Studio gallery and eight sample concepts | `projects/framefolio-original` | `/projects/framefolio-original/` |
 | AKI autumn landscape | `projects/aki` | `/projects/aki/` |
 | Grotto focus and soundscapes | `projects/grotto` | `/projects/grotto/` |
 | Skardu mountain landscape | `projects/skardu` | `/projects/skardu/` |
@@ -51,7 +52,7 @@ Open `http://127.0.0.1:4173/SlowPlay/`. Clear `SITE_BASE` before building for Ve
 
 ## Preserved projects and branches
 
-`projects/manifest.json` records exact snapshot SHAs and how all seven original branches relate to the five projects. Existing branch refs are unchanged. The arcade comes from its latest complete main-branch snapshot immediately before it was removed for AKI; it already includes both Island Drift branches. The scenery-focus branch was already merged into main. Kharpocho is imported from its nested explorer subtree, without duplicating that branch's AKI copy.
+`projects/manifest.json` records exact snapshot SHAs and how all eight original branches relate to the six projects. Existing branch refs are unchanged. The arcade comes from its latest complete main-branch snapshot immediately before it was removed for AKI; it already includes both Island Drift branches. The scenery-focus branch was already merged into main. Kharpocho is imported from its nested explorer subtree, without duplicating that branch's AKI copy. The separate `framefolio` branch appeared in a final refresh and is retained as Framefolio Studio, including its original sample concepts. Its authored static pages are under `site/`; its React footer and Tailwind styles rebuild from source. The historical package manifest and lock remain alongside the workspace package for provenance.
 
 Project READMEs, artwork provenance, research and license notices remain alongside their code. The root workspace lock replaces individual package locks. Three.js versions remain separate where required. Build paths, package names and Kharpocho's formerly root-relative asset URLs were adapted for the collection. Generated build outputs are ignored.
 

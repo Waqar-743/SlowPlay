@@ -12,7 +12,7 @@
 
 - Root `vercel.json` explicitly configures a static monorepo build from the repository root into `dist`.
 - Pages builds with `/SlowPlay/`; Vercel builds with `/`.
-- All five project documents receive an accessible link back to the gallery. Dynamic Kharpocho textures and model/download/reference links respect project bases.
+- All six project documents receive an accessible link back to the gallery. Dynamic Kharpocho textures and model/download/reference links respect project bases. The separate `framefolio` branch appeared in a final branch refresh and is preserved with its original eight labeled sample concepts.
 - Existing branches and production main are not rewritten. Review and merge the PR to update production.
 
 ## Limits

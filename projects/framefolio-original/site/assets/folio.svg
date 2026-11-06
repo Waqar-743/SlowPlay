@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Folio — Independent by design</title><desc id="desc">An original warm minimal designer portfolio website with refined typography and two project previews.</desc>
+<defs><linearGradient id="sculpt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7D9C1"/><stop offset=".45" stop-color="#A49174"/><stop offset="1" stop-color="#655846"/></linearGradient><linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CA673D"/><stop offset="1" stop-color="#BA4A24"/></linearGradient></defs>
+<rect width="1200" height="900" fill="#F3EFE7"/>
+<g fill="#211F1B" font-family="Arial, Helvetica, sans-serif"><text x="64" y="58" font-size="26" letter-spacing="-1" font-weight="700">folio</text><text x="575" y="55" font-size="12">Independent designer &amp; art director</text><text x="969" y="55" font-size="12">Work</text><text x="1053" y="55" font-size="12">Say hello ↗</text></g>
+<path d="M64 86H1136" stroke="#211F1B" stroke-opacity=".22"/>
+<text x="64" y="151" fill="#675F54" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="1.6">A LITTLE THOUGHT. A LOT OF FEELING.</text>
+<g fill="#211F1B" font-family="Georgia, 'Times New Roman', serif" font-size="108" letter-spacing="-5"><text x="59" y="269">Independent</text><text x="59" y="376">by design.</text></g>
+<g transform="translate(1040 255)" stroke="#BA4A24" stroke-width="18"><path d="M-67 0H67M0-67V67M-47-47L47 47M-47 47L47-47"/></g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#675F54" font-size="14"><text x="818" y="380">I shape thoughtful brands and</text><text x="818" y="402">digital things with a human touch.</text></g>
+<g fill="#211F1B" font-family="Arial, Helvetica, sans-serif" font-size="12"><text x="64" y="477">SELECTED WORK</text><text x="1090" y="477">01—04</text></g>
+<rect x="64" y="499" width="520" height="287" rx="2" fill="#DDD0BB"/>
+<ellipse cx="325" cy="752" rx="145" ry="14" fill="#A9977D" opacity=".3"/>
+<path d="M210 731V605C210 553 244 528 292 528H351C394 528 434 555 434 605V731H379V612C379 586 365 575 344 575H301C277 575 266 590 266 612V731Z" fill="url(#sculpt)"/>
+<path d="M237 731V610C237 567 263 552 300 552H348C382 552 406 574 406 610V731" fill="none" stroke="#EBDCC6" stroke-opacity=".5" stroke-width="3"/>
+<g fill="#675F54" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="1"><text x="85" y="528">OBJECT STUDIES</text><text x="502" y="764">2026</text></g>
+<rect x="608" y="499" width="528" height="287" rx="2" fill="#BA4A24"/>
+<rect x="747" y="534" width="250" height="220" fill="#F3EFE7" transform="rotate(-8 872 644)"/>
+<g transform="rotate(-8 872 644)" fill="#211F1B"><text x="773" y="577" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2">CULTURE JOURNAL</text><text x="768" y="634" font-family="Georgia, 'Times New Roman', serif" font-size="52" letter-spacing="-3">Form &amp;</text><text x="768" y="686" font-family="Georgia, 'Times New Roman', serif" font-size="52" letter-spacing="-3">feeling.</text><path d="M773 706H969" stroke="#211F1B" stroke-width="1"/><text x="773" y="731" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="1">ISSUE 01 — THE ART OF PAYING ATTENTION</text></g>
+<g fill="#211F1B" font-family="Arial, Helvetica, sans-serif"><text x="64" y="818" font-size="17">The shape of everyday</text><text x="563" y="818" font-size="20">↗</text><text x="608" y="818" font-size="17">Form &amp; feeling</text><text x="1115" y="818" font-size="20">↗</text><g font-size="11" fill="#675F54"><text x="64" y="843">Art direction · Objects</text><text x="608" y="843">Brand identity · Editorial</text></g></g>
+</svg>

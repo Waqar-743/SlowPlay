@@ -1,6 +1,7 @@
 {
   "repository": "Waqar-743/SlowPlay",
   "projects": [
+    { "slug": "framefolio-original", "ref": "framefolio", "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5", "note": "Original Framefolio gallery with eight labeled sample concepts; discovered in the final branch refresh." },
     { "slug": "aki", "ref": "main", "sha": "a4d659c57a63a5c200f28aec3e2ce5cc0a5e6d9a" },
     { "slug": "grotto", "ref": "codex/grotto-hero", "sha": "8f2a0c400a2ce74602a8af2d66d980d8285df52b" },
     { "slug": "skardu", "ref": "codex/skardu-mountain-hero", "sha": "159acbcd092497801ceb184389763e26ea261311" },

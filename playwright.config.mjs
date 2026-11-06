@@ -14,6 +14,7 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
   workers: 1,
+  maxFailures: process.env.CI ? 3 : 0,
   timeout: 90_000,
   expect: { timeout: 15_000 },
   reporter: [['list'], ['html', { open: 'never' }]],
