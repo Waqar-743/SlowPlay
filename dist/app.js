@@ -157,7 +157,7 @@
     if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); render(); search.blur(); }
     if (event.key === 'Escape' && mainNav.classList.contains('is-open')) { closeMenu(); menuToggle.focus(); }
   });
-  const sections = ['collection', 'how-it-works', 'about'].map(id => document.getElementById(id));
+  const sections = ['collection', 'playground', 'about'].map(id => document.getElementById(id));
   const observer = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
     if (!visible) return;

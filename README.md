@@ -1,6 +1,14 @@
 # Framefolio
 
-A public portfolio gallery built in HTML, CSS, and JavaScript. No account, database, or build step is needed for visitors.
+A public portfolio gallery with a static HTML/CSS/JavaScript shell and a locally bundled React footer effect. Visitors do not need an account or database connection.
+
+## Expanded landing page and murmuration footer
+
+The landing page now includes six additional chapters: a featured-project spotlight, an interactive Hero Lab, a character showcase, a template shelf, three original design notes, and six FAQs. The spotlight supports keyboard-operated tabs; the Hero Lab switches between three visual directions and connects each to its full preview. The page index links directly to the chapters.
+
+The supplied Murmuration Wordmark React component is integrated in the footer as `Framefolio`. Its birds form the word, scatter, reform, and respond to the pointer. Both appearance modes use the warm palette. Playback can be paused, and animation stops offscreen or while the browser tab is hidden. Reduced motion produces a static formed flock. A visible word remains if canvas or JavaScript is unavailable.
+
+See `COMPONENT-SETUP.md` for the TypeScript/React/Tailwind/shadcn structure, dependency installation, and build commands. `dist/` contains the complete ready-to-host output; the component source is in `components/ui/`.
 
 ## Landing page and navigation update
 
@@ -10,7 +18,7 @@ The collection includes a grouped desktop directory with direct project links, a
 
 Light and dark appearances cover the landing page, navigation, collection controls, footer, and preview shell. The initial theme follows the system preference; header controls and the footer Appearance selector can override it. Preferences persist in browser storage and synchronize across tabs. Theme initialization runs before styles to avoid a flash of the wrong appearance. Artwork retains its authored palette in either appearance.
 
-`dist/landing-v2.css` contains the theme tokens and redesigned landing/browser layouts. `dist/footer-v2.css` contains the original closing CTA, directory, orbital SVG decoration, and oversized brand composition. `dist/theme.js` handles appearance; `dist/preview-navigation.js` handles preview browsing. No third-party runtime library was added.
+`dist/landing-v2.css` contains the theme tokens and landing/browser layouts. `dist/footer-v2.css` contains the closing CTA and directory. `dist/sections-v3.css`, `dist/interactive-sections-v3.css`, and `dist/sections-v3.js` add the expanded chapters and controls. `dist/theme.js` handles appearance; `dist/preview-navigation.js` handles preview browsing. The footer’s React runtime is bundled locally.
 
 ## Updating the collection
 
@@ -28,7 +36,7 @@ Palette: warm ivory, charcoal, burnt orange, and warm taupe/brown shades. Light 
 
 Includes original SVG preview compositions, a custom F logo, SVG and multi-size ICO favicons, an Apple touch icon, social covers, a procedural 24-frame orbital GIF with reduced-motion SVG fallback, and two original AI-generated character renders. See `ASSET-PROMPTS.md` for generation prompts and `RESEARCH.md` for the references and design decisions.
 
-Google Fonts supplies DM Sans and DM Serif Display; local Segoe UI/Georgia fallbacks are defined. The site’s application code has no third-party runtime dependencies.
+Google Fonts supplies DM Sans and DM Serif Display; local Segoe UI/Georgia fallbacks are defined. The static gallery runs independently of the bundled React footer.
 
 ## Local preview
 
