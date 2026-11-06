@@ -13,12 +13,19 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
           - base: /
-            suite: all
+            suite: framefolio
+          - base: /
+            suite: aki
+          - base: /
+            suite: grotto
+          - base: /
+            suite: arcade
           - base: /SlowPlay/
             suite: routes
     env:
@@ -31,17 +38,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+        if: matrix.suite == 'framefolio'
       - run: npm run typecheck --workspace @framefolio/framefolio-original
+        if: matrix.suite == 'framefolio'
       - run: npm test
-        if: matrix.suite == 'all'
+        if: matrix.suite == 'framefolio'
       - run: npm run build
       - name: Install Chromium
         timeout-minutes: 5
         run: npx playwright install --with-deps chromium
-      - name: Verify all experiences
+      - name: Verify ${{ matrix.suite }} experience
         timeout-minutes: 20
-        if: matrix.suite == 'all'
-        run: npm run test:e2e
+        if: matrix.suite != 'routes'
+        run: npm run test:e2e -- --project=${{ matrix.suite }}
       - name: Verify Pages routes and assets
         if: matrix.suite == 'routes'
         run: npm run test:e2e -- --project=framefolio
