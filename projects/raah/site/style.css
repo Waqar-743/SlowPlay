@@ -14,7 +14,8 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.model-layer{transform:none!important}}
 
 /* The RAAH template is a single viewport hero, with compact in-place tools. */
-html,body{height:100dvh;min-height:0;overscroll-behavior:none}
+html,body{height:100dvh;min-height:0;overscroll-behavior:none;overflow:clip}
+body{position:fixed;inset:0;contain:paint}
 .stage{touch-action:none}
 .tabs button[aria-pressed=true]{color:#3d3d32}
 .preview-badge{display:flex;align-items:center;gap:8px;font-size:10px;color:#726956;letter-spacing:.1px;white-space:nowrap}
