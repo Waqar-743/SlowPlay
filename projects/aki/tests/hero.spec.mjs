@@ -148,7 +148,15 @@ test('desktop, tablet and phone layouts preserve controls, artwork and resolutio
   const measurements=[]
   for (const [name,width,height] of views) {
     await page.setViewportSize({width,height})
-    await page.locator('.landscape-image').evaluateAll(images=>Promise.all(images.map(image=>image.decode())))
+    await expect.poll(() => page.locator('.landscape-image').evaluateAll(async (images, portrait) => {
+      try {
+        await Promise.all(images.map(image => image.decode()))
+        return images.every(image => image.complete && image.naturalWidth > 0 && image.currentSrc.includes('portrait') === portrait)
+      } catch {
+        // A picture source can change while a resize is still being applied.
+        return false
+      }
+    }, width / height <= .75), { message: 'The selected responsive artwork must load and decode' }).toBe(true)
     await expect.poll(async()=>Math.round((await state(page)).width)).toBe(width)
     await expectFits(page,['Enter the scenery','Set the mood','Scenery view','Adjust wind strength','Switch to dusk','Pause motion'])
     expect(await page.getByRole('heading',{level:1}).evaluate(element=>element.scrollWidth<=element.clientWidth+1)).toBe(true)
