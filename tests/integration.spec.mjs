@@ -287,7 +287,7 @@ test('RAAH is a visitable Templates entry with a single-screen interactive hero'
   await expect(page.locator('#colorLabel')).toHaveText('Colour · Black')
   for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(viewport)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true)
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true)
     const dock = await page.locator('.buy').boundingBox()
     expect(dock.x).toBeGreaterThanOrEqual(0)
     expect(dock.x + dock.width).toBeLessThanOrEqual(viewport.width + 1)
