@@ -117,12 +117,14 @@ export function createLandscape(root, canvas, initial) {
     raf = requestAnimationFrame(tick)
     const interval = compact ? 1000 / 30 : 1000 / 60
     if (now - last < interval - 1) return
-    const dt = clamp((now - last) / 1000, 0, 0.05)
+    const wallDt = Math.max(0, (now - last) / 1000)
+    const dt = clamp(wallDt, 0, 0.05)
     last = now
     elapsed += dt
     const start = performance.now()
     const targetDusk = options.mode === 'dusk' ? 1 : 0
-    dusk += (targetDusk - dusk) * Math.min(1, dt * 3.6)
+    // Lighting follows elapsed time even when rendering is slow; physics stays capped.
+    dusk += (targetDusk - dusk) * (1 - Math.exp(-wallDt * 3.6))
     if (Math.abs(dusk - targetDusk) < 0.003) dusk = targetDusk
     const smooth = 1 - Math.exp(-dt * 4)
     pointer.sx += (pointer.tx - pointer.sx) * smooth
