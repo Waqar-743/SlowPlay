@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+const collectionProjects = JSON.parse(readFileSync(new URL('../apps/framefolio/site/collection.json', import.meta.url), 'utf8')).projects
+const galleryCount = collectionProjects.length
+const templateCount = collectionProjects.filter(project => project.category === 'Templates').length
 
 const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
@@ -34,7 +38,7 @@ async function expectFramefolioHome(page) {
   await expect(page).toHaveTitle(/Framefolio/i)
   await expect(page.locator('#hero-title')).toHaveText(/Websites, templates,.*and 3D characters/)
   await expect(page.locator('.hero')).toHaveCount(0)
-  await expect(galleryCards(page)).toHaveCount(14)
+  await expect(galleryCards(page)).toHaveCount(galleryCount)
 }
 
 test('original Framefolio is the homepage, searches all projects and includes AKI under Templates', async ({ page, baseURL }) => {
@@ -50,18 +54,18 @@ test('original Framefolio is the homepage, searches all projects and includes AK
   await expect(cards).toHaveCount(0)
   await expect(page.locator('#empty-state')).toBeVisible()
   await search.fill('')
-  await expect(cards).toHaveCount(14)
+  await expect(cards).toHaveCount(galleryCount)
   const templatesFilter = page.locator('#category-navigation').getByRole('button', { name: 'Show Templates', exact: true })
   await templatesFilter.click()
   await expect(templatesFilter).toHaveAttribute('aria-pressed', 'true')
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(templateCount)
   const akiCard = cards.filter({ has: page.getByRole('heading', { name: 'AKI', exact: true }) })
   await expect(akiCard).toHaveCount(1)
   await expect(akiCard.locator('.project-category')).toHaveText('Templates')
   const akiURL = new URL('projects/aki/', baseURL).href
   expect(new URL(await akiCard.getByRole('link').getAttribute('href'), page.url()).href).toBe(akiURL)
   await page.locator('#category-navigation').getByRole('button', { name: 'Show All work', exact: true }).click()
-  await expect(cards).toHaveCount(14)
+  await expect(cards).toHaveCount(galleryCount)
   const akiTemplate = page.locator('#templates #aki-template')
   await akiTemplate.scrollIntoViewIfNeeded()
   await expect(akiTemplate).toBeVisible()
@@ -79,7 +83,7 @@ test('the original homepage and collection fit desktop and narrow touch layouts'
     await expect(page.getByRole('searchbox', { name: 'Search the collection' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     const cards = galleryCards(page)
-    await expect(cards).toHaveCount(14)
+    await expect(cards).toHaveCount(galleryCount)
     for (const card of await cards.all()) {
       const link = card.getByRole('link')
       await link.scrollIntoViewIfNeeded()
@@ -199,6 +203,7 @@ test('MEHR fills desktop, narrow mobile and short landscape viewports without ex
 
 for (const project of [
   { slug: 'aki', heading: /Let the world.*fall quiet/ },
+  { slug: 'raah', heading: /Rooted here.*Made for everywhere/ },
   { slug: 'grotto', heading: /Sink into.*deep.*focus/ },
   { slug: 'skardu', heading: /Some places.*stay with you/ },
   { slug: 'arcade', heading: /A little play/ },
@@ -251,3 +256,49 @@ for (const project of [
     await expectFramefolioHome(page)
   })
 }
+
+test('RAAH is a visitable Templates entry with a single-screen interactive hero', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./?category=templates#collection')
+  const card = galleryCards(page).filter({ has: page.getByRole('heading', { name: 'RAAH — Spatial Fitting Room', exact: true }) })
+  await expect(card).toHaveCount(1)
+  await expect(card.locator('.project-category')).toHaveText('Templates')
+  const destination = new URL('projects/raah/', baseURL).href
+  expect(new URL(await card.getByRole('link').getAttribute('href'), page.url()).href).toBe(destination)
+  const feature = page.locator('#templates #raah-template')
+  await feature.scrollIntoViewIfNeeded()
+  await expect(feature).toBeVisible()
+  await expect(feature.getByRole('link', { name: 'Open RAAH hero template in a new tab', exact: true })).toHaveAttribute('href', 'projects/raah/')
+  await page.goto(destination)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Rooted here.*Made for everywhere/)
+  await expect(page.getByRole('complementary', { name: 'Fitting room tools' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /bag|checkout/i })).toHaveCount(0)
+  await expect(page.locator('dialog')).toHaveCount(0)
+  const tabs = page.getByRole('navigation', { name: 'Explore menswear categories' })
+  await tabs.getByRole('button', { name: 'Western', exact: true }).click()
+  await expect(page.locator('#itemName')).toHaveText('Dune Linen Shirt')
+  await page.getByRole('button', { name: 'Next look', exact: true }).click()
+  await expect(page.locator('#itemName')).toHaveText('Everyday Heavy Tee')
+  await expect(page.locator('#modelCurrent')).toHaveAttribute('src', 'assets/model-4.webp')
+  await tabs.getByRole('button', { name: 'Footwear', exact: true }).click()
+  await page.getByRole('button', { name: 'Size 44', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Size 44', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Black', exact: true }).click()
+  await expect(page.locator('#colorLabel')).toHaveText('Colour · Black')
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true)
+    const dock = await page.locator('.buy').boundingBox()
+    expect(dock.x).toBeGreaterThanOrEqual(0)
+    expect(dock.x + dock.width).toBeLessThanOrEqual(viewport.width + 1)
+    expect(dock.y + dock.height).toBeLessThanOrEqual(viewport.height + 1)
+    await expect(page.getByRole('button', { name: 'Next look', exact: true })).toBeVisible()
+    await expect(page.getByRole('group', { name: 'Garment colour', exact: true })).toBeVisible()
+  }
+  await page.getByRole('button', { name: 'How this preview works', exact: true }).click()
+  await expect(page.locator('#miniPopover')).toBeVisible()
+  await expect(page.locator('#miniPopover')).toContainText('related fixed outfits')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#miniPopover')).toBeHidden()
+  await decodedImages(page, '#modelCurrent')
+})

@@ -20,6 +20,22 @@
       "destinationUrl": "projects/mehr/"
     },
     {
+      "slug": "raah",
+      "title": "RAAH — Spatial Fitting Room",
+      "category": "Templates",
+      "description": "A single-screen Pakistani menswear hero with a spatial garment arc, model scan transitions and a glass sidebar.",
+      "thumbnail": "projects/raah/assets/preview.jpg",
+      "type": "template",
+      "tools": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/raah/"
+    },
+    {
       "slug": "aki",
       "title": "AKI",
       "category": "Templates",

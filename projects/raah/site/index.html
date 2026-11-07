@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>RAAH — The Fitting Room</title>
+  <meta name="description" content="A spatial fitting room hero for RAAH. Pakistani eastern classics and western essentials, in one considered wardrobe.">
+  <meta name="theme-color" content="#e9e2d6">
+  <link rel="icon" type="image/svg+xml" href="assets/raah-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="room" aria-hidden="true"></div><div class="ambient" aria-hidden="true"></div>
+  <header class="header">
+    <a href="#" class="wordmark" aria-label="RAAH, reset to traditional looks">RAAH<span class="brand-dot"></span><span lang="ur" class="urdu">راہ</span></a>
+    <nav class="tabs glass" aria-label="Explore menswear categories" id="tabs"><span class="tab-indicator" aria-hidden="true"></span></nav>
+    <span class="preview-badge"><span></span> Interactive preview</span>
+  </header>
+  <main id="main" aria-label="RAAH spatial fitting room">
+    <div class="editorial"><p class="eyebrow"><span></span> PAKISTANI MENSWEAR, REIMAGINED</p><h1>Rooted here.<br>Made for everywhere.</h1><p class="intro">A new way to find your fit.<br>Eastern soul. Modern wardrobe.</p><button class="text-link" id="exploreLooks">Find your next look <span data-icon="arrow-right"></span></button></div>
+    <div class="studio-note"><span class="studio-orbit" aria-hidden="true"><i></i><i></i><i></i></span><div>THE FITTING ROOM<small>A little space. A whole new you.</small></div></div>
+    <div class="ghost" aria-hidden="true">RAAH</div>
+    <section class="stage" id="stage" aria-label="Garment carousel. Drag, swipe or use the arrow keys to explore."><div class="arc" id="arc"></div></section>
+    <div class="model-stage"><div class="model-shadow" aria-hidden="true"></div><img id="modelCurrent" class="model-layer" src="assets/model-0.webp" alt="Pakistani model in an ivory shalwar kameez, related styled look"><img id="modelNext" class="model-layer" src="assets/model-0.webp" alt="" aria-hidden="true"><div class="scan-grid" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div></div>
+    <aside class="tool-rail glass" aria-label="Fitting room tools">
+      <button id="shuffleLook" class="rail-button active" aria-label="Shuffle to another look" title="Shuffle look"><span data-icon="rotate"></span></button>
+      <button id="railMotion" class="rail-button" aria-label="Pause ambient motion" aria-pressed="false" title="Pause motion"><span class="pause-symbol" aria-hidden="true">Ⅱ</span></button>
+      <span class="rail-divider" aria-hidden="true"></span>
+      <button id="measureButton" class="rail-button" aria-label="Show compact size guide" aria-expanded="false" aria-controls="miniPopover" title="Size guide"><span data-icon="measure"></span></button>
+      <button id="helpButton" class="rail-button" aria-label="How this preview works" aria-expanded="false" aria-controls="miniPopover" title="Preview help"><span data-icon="info"></span></button>
+    </aside>
+    <button class="arc-arrow prev glass" id="prev" aria-label="Previous garment"><span data-icon="arrow-left"></span></button>
+    <button class="arc-arrow next glass" id="next" aria-label="Next garment"><span data-icon="arrow-right"></span></button>
+    <div class="look-status"><span class="live-dot"></span><span id="lookStatus">RELATED STYLED LOOK</span><button id="previewInfo" aria-label="About the related styled look" aria-expanded="false" aria-controls="miniPopover"><span data-icon="info"></span></button></div>
+    <div class="bottom-caption"><span class="collection-no" id="collectionCount">01 <i>/ 08</i></span><span class="caption-rule"></span><div><strong id="categoryLabel">The Eastern Edit</strong><span>Drag to discover <span class="tiny-arrow" aria-hidden="true">↔</span></span></div></div>
+    <section class="buy glass" aria-label="Selected garment preview controls">
+      <div class="buy-thumb" id="garmentThumb" aria-hidden="true"></div>
+      <div class="buy-info"><div class="eyebrow" id="itemTag">THE EASTERN EDIT</div><h2 id="itemName">Noor Shalwar Kameez</h2><p id="itemPrice">PKR 8,950 <span>· concept price</span></p></div>
+      <div class="options size-options"><div class="option-label" id="sizeLabel">Size <button id="sizeGuide" aria-label="Show compact size guide" aria-expanded="false" aria-controls="miniPopover">Size guide</button></div><div class="size-chips" id="sizes" role="group" aria-label="Garment size"></div></div>
+      <div class="options color-options"><div class="option-label" id="colorLabel">Colour · Ivory</div><div class="color-dots" id="colors" role="group" aria-label="Garment colour"></div></div>
+      <button class="add-button" id="nextLook"><span>Next look</span><span data-icon="arrow-right"></span></button>
+    </section>
+    <div class="origin-note">Designed with roots.<br>Worn without limits.<span>LAHORE, PAKISTAN <i>31.5204° N</i></span></div>
+    <footer><span>RAAH / COLLECTION 01</span><span>TRADITION, IN MOTION.</span><button id="motionToggle" aria-label="Pause ambient motion">Motion on <span class="motion-symbol" aria-hidden="true">Ⅱ</span></button></footer>
+    <div class="mini-popover glass" id="miniPopover" hidden></div>
+    <span class="sr-only" role="status" aria-live="polite" id="selectionStatus"></span>
+  </main>
+  <script src="catalog.js"></script><script src="app.js"></script>
+</body>
+</html>
