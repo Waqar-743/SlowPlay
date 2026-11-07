@@ -1,11 +1,12 @@
 # Framefolio
 
-The original Framefolio site is the primary website at `/`. Its collection contains five working projects alongside eight clearly labeled design samples. AKI appears in the Templates section and opens its own experience; it does not replace the homepage.
+The original Framefolio site is the primary website at `/`. Its collection contains six working projects alongside eight clearly labeled design samples. AKI appears in the Templates section and opens its own experience; it does not replace the homepage.
 
 | Experience | Source | URL |
 | --- | --- | --- |
 | Framefolio primary website | `apps/framefolio` | `/` |
 | Framefolio sample previews | `apps/framefolio/site/project.html` | `/project.html?project=forma` and other sample slugs |
+| MEHR runway hero | `projects/mehr` | `/projects/mehr/` |
 | AKI template | `projects/aki` | `/projects/aki/` |
 | Grotto | `projects/grotto` | `/projects/grotto/` |
 | Skardu | `projects/skardu` | `/projects/skardu/` |
@@ -22,7 +23,7 @@ npm run build
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/`. The root build first compiles Framefolio, copies its output to `dist/`, and then adds the five project builds under `dist/projects/`. The AKI build never writes the primary `dist/index.html`.
+Open `http://127.0.0.1:4173/`. The root build first compiles Framefolio, copies its output to `dist/`, and then adds the six project builds under `dist/projects/`. The project builds never write the primary `dist/index.html`.
 
 ```sh
 npm run lint

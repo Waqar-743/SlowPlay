@@ -34,7 +34,7 @@ async function expectFramefolioHome(page) {
   await expect(page).toHaveTitle(/Framefolio/i)
   await expect(page.locator('#hero-title')).toHaveText(/Websites, templates,.*and 3D characters/)
   await expect(page.locator('.hero')).toHaveCount(0)
-  await expect(galleryCards(page)).toHaveCount(13)
+  await expect(galleryCards(page)).toHaveCount(14)
 }
 
 test('original Framefolio is the homepage, searches all projects and includes AKI under Templates', async ({ page, baseURL }) => {
@@ -50,18 +50,18 @@ test('original Framefolio is the homepage, searches all projects and includes AK
   await expect(cards).toHaveCount(0)
   await expect(page.locator('#empty-state')).toBeVisible()
   await search.fill('')
-  await expect(cards).toHaveCount(13)
+  await expect(cards).toHaveCount(14)
   const templatesFilter = page.locator('#category-navigation').getByRole('button', { name: 'Show Templates', exact: true })
   await templatesFilter.click()
   await expect(templatesFilter).toHaveAttribute('aria-pressed', 'true')
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(4)
   const akiCard = cards.filter({ has: page.getByRole('heading', { name: 'AKI', exact: true }) })
   await expect(akiCard).toHaveCount(1)
   await expect(akiCard.locator('.project-category')).toHaveText('Templates')
   const akiURL = new URL('projects/aki/', baseURL).href
   expect(new URL(await akiCard.getByRole('link').getAttribute('href'), page.url()).href).toBe(akiURL)
   await page.locator('#category-navigation').getByRole('button', { name: 'Show All work', exact: true }).click()
-  await expect(cards).toHaveCount(13)
+  await expect(cards).toHaveCount(14)
   const akiTemplate = page.locator('#templates #aki-template')
   await akiTemplate.scrollIntoViewIfNeeded()
   await expect(akiTemplate).toBeVisible()
@@ -79,7 +79,7 @@ test('the original homepage and collection fit desktop and narrow touch layouts'
     await expect(page.getByRole('searchbox', { name: 'Search the collection' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     const cards = galleryCards(page)
-    await expect(cards).toHaveCount(13)
+    await expect(cards).toHaveCount(14)
     for (const card of await cards.all()) {
       const link = card.getByRole('link')
       await link.scrollIntoViewIfNeeded()
@@ -118,6 +118,83 @@ test('original sample previews retain theme controls and relative query routing 
   await page.locator('.viewer-header .wordmark').click()
   await expect(page).toHaveURL(baseURL)
   await expectFramefolioHome(page)
+})
+
+test('MEHR is available in Templates and opens only its runway hero and product rail', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./')
+  await expectFramefolioHome(page)
+  await page.locator('#category-navigation').getByRole('button', { name: 'Show Templates', exact: true }).click()
+  const mehrCard = galleryCards(page).filter({ has: page.locator('a[href="projects/mehr/"]') })
+  await expect(mehrCard).toHaveCount(1)
+  await expect(mehrCard.locator('.project-category')).toHaveText('Templates')
+  const destination = new URL('projects/mehr/', baseURL).href
+  expect(new URL(await mehrCard.getByRole('link').getAttribute('href'), page.url()).href).toBe(destination)
+  const shelf = page.locator('#templates #mehr-template')
+  await shelf.scrollIntoViewIfNeeded()
+  await expect(shelf).toBeVisible()
+  const previewLink = shelf.getByRole('link', { name: 'Open MEHR template in a new tab', exact: true })
+  await expect(previewLink).toBeVisible()
+  await expect(previewLink).toHaveAttribute('target', '_blank')
+  expect(new URL(await previewLink.getAttribute('href'), page.url()).href).toBe(destination)
+
+  await page.goto(destination)
+  await expect(page).toHaveTitle(/MEHR/)
+  await expect(page.locator('#wait')).toBeHidden()
+  await expect(page.locator('header, nav, footer')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Back to Framefolio', exact: true })).toHaveCount(0)
+  await expect(page.locator('#stage')).toBeVisible()
+  await expect(page.locator('#rail')).toBeVisible()
+  await expect(page.locator('#line .m')).toHaveCount(6)
+  await expect(page.locator('#rail .card')).toHaveCount(12)
+  await expect(page.locator('#lookStatus')).toContainText(/Look 1 of 6: Noor/)
+  await page.locator('#shopLook').click()
+  const panel = page.locator('#panel')
+  await expect(panel).toBeVisible()
+  await expect(panel).toContainText('Noor Lawn Kurta')
+  await expect(panel).toContainText('Noor Organza Dupatta')
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await page.locator('#next').click()
+  await expect(page.locator('#lookStatus')).toContainText(/Look 2 of 6: Saba/)
+  await page.locator('#shopLook').click()
+  await expect(panel).toContainText('Saba Silk Kurta')
+  await expect(panel).toContainText('Saba Organza Dupatta')
+  await expect(panel).not.toContainText('Noor Lawn Kurta')
+  await page.keyboard.press('Escape')
+  for (const number of [3, 4, 5, 6, 1]) {
+    await page.locator('#next').click()
+    await expect(page.locator('#lookStatus')).toContainText(`Look ${number} of 6:`)
+  }
+  await page.locator('#stage').focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator('#lookStatus')).toContainText(/Look 6 of 6: Surkh/)
+})
+
+test('MEHR fills desktop, narrow mobile and short landscape viewports without extra sections', async ({ page, baseURL }) => {
+  await page.goto(new URL('projects/mehr/', baseURL).href)
+  await expect(page.locator('#wait')).toBeHidden()
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 820, height: 390 }]) {
+    await page.setViewportSize(viewport)
+    await expect(page.locator('#stage')).toBeVisible()
+    await expect(page.locator('#rail')).toBeVisible()
+    await expect.poll(() => page.evaluate(() => {
+      const main = document.querySelector('main').getBoundingClientRect()
+      return Math.abs(main.top) <= 1 && Math.abs(main.bottom - innerHeight) <= 1 &&
+        document.documentElement.scrollWidth <= innerWidth + 1 &&
+        document.documentElement.scrollHeight <= innerHeight + 1
+    })).toBe(true)
+    const stage = await page.locator('#stage').boundingBox()
+    const rail = await page.locator('#rail').boundingBox()
+    if (viewport.width > 820) {
+      expect(Math.abs(stage.x + stage.width - rail.x)).toBeLessThanOrEqual(1)
+      expect(Math.abs(stage.y - rail.y)).toBeLessThanOrEqual(1)
+    } else {
+      expect(Math.abs(stage.y + stage.height - rail.y)).toBeLessThanOrEqual(1)
+      expect(Math.abs(rail.x)).toBeLessThanOrEqual(1)
+      expect(Math.abs(rail.width - viewport.width)).toBeLessThanOrEqual(1)
+    }
+  }
 })
 
 for (const project of [

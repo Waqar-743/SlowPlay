@@ -10,12 +10,13 @@ retain the original upstream documentation and dependency manifests.
 
 ## Collection
 
-The homepage contains **13 entries**: five working interactive projects and the
-original eight clearly labeled sample concepts. AKI is a Templates entry and a
-featured article in the homepage's Templates chapter; Framefolio remains the main site.
+The homepage contains **14 entries**: six working interactive projects and the
+original eight clearly labeled sample concepts. MEHR and AKI are Templates entries with
+featured articles in the homepage's Templates chapter; Framefolio remains the main site.
 
 | Working project | Category | Direct route |
 | --- | --- | --- |
+| MEHR — Runway | Templates | `projects/mehr/` |
 | AKI | Templates | `projects/aki/` |
 | Grotto | Hero Sections | `projects/grotto/` |
 | Skardu | Hero Sections | `projects/skardu/` |
@@ -46,7 +47,7 @@ npm run typecheck --workspace @framefolio/home
 
 The workspace build copies `site/` into a fresh app-local `dist/`, then rebuilds
 the original React footer and Tailwind utilities through workspace dependencies.
-The root build copies that homepage into the deployment output and adds all five
+The root build copies that homepage into the deployment output and adds all six
 project builds. Authored `site/` files retain the original Site's canonical/social
 metadata for provenance; generated output removes those legacy hostname entries
 from the HTML, robots file, and sitemap. Preview pages use their native links back

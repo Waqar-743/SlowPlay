@@ -1,8 +1,9 @@
 {
   "repository": "Waqar-743/SlowPlay",
-  "homepage": { "path": "apps/framefolio", "ref": "framefolio", "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5", "note": "Original Framefolio is the primary website. Its collection includes the five working projects below." },
+  "homepage": { "path": "apps/framefolio", "ref": "framefolio", "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5", "note": "Original Framefolio is the primary website. Its collection includes the six working projects below." },
   "projects": [
     { "slug": "aki", "ref": "main", "sha": "a4d659c57a63a5c200f28aec3e2ce5cc0a5e6d9a" },
+    { "slug": "mehr", "showHomeLink": false, "note": "Original Pakistani fashion runway hero with its product rail; no header or additional page sections." },
     { "slug": "grotto", "ref": "codex/grotto-hero", "sha": "8f2a0c400a2ce74602a8af2d66d980d8285df52b" },
     { "slug": "skardu", "ref": "codex/skardu-mountain-hero", "sha": "159acbcd092497801ceb184389763e26ea261311" },
     { "slug": "arcade", "ref": "main (latest arcade before removal)", "sha": "51f4173c5d1816cb0ca36c5d06b4823ca9b753e9" },

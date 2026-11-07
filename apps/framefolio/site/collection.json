@@ -3,6 +3,23 @@
   "sampleCollection": false,
   "projects": [
     {
+      "slug": "mehr",
+      "title": "MEHR — Runway",
+      "category": "Templates",
+      "description": "A Pakistani fashion runway hero with six receding looks and a synchronized shoppable product sidebar.",
+      "thumbnail": "projects/mehr/preview.jpg",
+      "type": "template",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Generated imagery"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/mehr/"
+    },
+    {
       "slug": "aki",
       "title": "AKI",
       "category": "Templates",
