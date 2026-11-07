@@ -1,43 +1,60 @@
-# AKI — A moment apart
+# Framefolio
 
-A single cinematic Japanese autumn hero built with React and Vite. Original generated artwork shows a seated samurai beneath a crimson maple, Mount Fuji, atmospheric mountain layers and a grassy hillside. Typography and every control are real HTML.
+The original Framefolio site is the primary website at `/`. Its collection contains five working projects alongside eight clearly labeled design samples. AKI appears in the Templates section and opens its own experience; it does not replace the homepage.
 
-Run `npm ci` and `npm run dev`. The deployment base is `/SlowPlay/` for [GitHub Pages](https://waqar-743.github.io/SlowPlay/).
+| Experience | Source | URL |
+| --- | --- | --- |
+| Framefolio primary website | `apps/framefolio` | `/` |
+| Framefolio sample previews | `apps/framefolio/site/project.html` | `/project.html?project=forma` and other sample slugs |
+| AKI template | `projects/aki` | `/projects/aki/` |
+| Grotto | `projects/grotto` | `/projects/grotto/` |
+| Skardu | `projects/skardu` | `/projects/skardu/` |
+| SlowPlay Arcade | `projects/arcade` | `/projects/arcade/` |
+| Kharpocho Explorer | `projects/kharpocho` | `/projects/kharpocho/` |
 
-## Controls
+## Run and verify
 
-- **Enter the scenery / Scenery view:** hides the interface. **Exit scenery** or **Escape** returns, restoring keyboard focus to the button that opened the scenery.
-- **Set the mood / wind control:** opens the native settings dialog. Adjust wind from calm to gusts, select daylight or dusk, and pause or resume.
-- **Daylight / Dusk:** switches the complete painted lighting environment, with matching leaf and grass shading.
-- **Pause / Resume:** freezes or resumes leaves, grass, haze and pointer parallax.
-- Move a mouse nearby to brush leaves aside. Buttons have magnetic hover, underline and press feedback.
-- Tab, Shift+Tab, Enter, Space and the range input's arrow/Home/End keys work with native controls.
+Use Node 22.12 or newer, and install once at the repository root.
 
-Wind and time of day are saved locally. No accounts, remote APIs, audio, analytics or additional pages are included.
+```sh
+npm ci
+npm run build
+npm run preview
+```
 
-## Motion and performance
-
-`src/motion.js` owns one imperative animation loop, outside React render cycles. Individual leaves have distinct depth, size, drift, rotation and flutter. Foreground grass and two haze layers move independently. Mouse parallax is smoothed; nearby leaves react to the pointer.
-
-Desktop uses 52 leaves and 240 grass blades at up to 60 frames/second, with canvas pixel ratio capped at 1.6. Narrow/coarse-pointer layouts use 25 leaves, 110 blades, a 30-frame limit and ratio capped at 1.25. Portrait artwork is selected by aspect ratio rather than cropping the samurai from the wide scene.
-
-Reduced-motion preferences start the scene paused and remove text/hover transitions and parallax. Explicit Play can enable ambient motion for the visit. Hidden documents cancel rendering and resume with a fresh time step. ResizeObserver preserves scene sizing, and cleanup cancels animation, observers and event listeners.
-
-## Artwork and fonts
-
-The four paintings and one transparent maple leaf were generated with the built-in image-generation tool, reviewed, then optimized to WebP. The wide and portrait daylight scenes each have a matching dusk companion. All runtime artwork is under `public/art/`; [generation prompts](public/art/GENERATION.md) describe the complete prompt set. The code and paintings are original; the [reference video](https://x.com/sucodeee/status/2111851097551782252) informed composition and mood.
-
-Cormorant Garamond and DM Sans are self-hosted in `public/fonts/`, with their SIL Open Font License notices. Interface icons and the fallback leaf silhouettes are custom vector artwork; generated leaf sprites are cached once for efficient rendering.
-
-## Verify
+Open `http://127.0.0.1:4173/`. The root build first compiles Framefolio, copies its output to `dist/`, and then adds the five project builds under `dist/projects/`. The AKI build never writes the primary `dist/index.html`.
 
 ```sh
 npm run lint
-npm run build
+npm run typecheck --workspace @framefolio/home
+npm test
 npx playwright install chromium
 npm run test:e2e
 ```
 
-Local browser checks default to installed Google Chrome; CI uses bundled Chromium. `HERO_QA_URL` can target a published URL, and `HERO_QA_DIR` selects the evidence directory. Tests check assets, HTML controls, actual canvas motion, pointer interaction, wind/daylight/pause, focus and immersive exit, six layouts, reduced motion and simulated document visibility.
+Browser tests check the native Framefolio collection, Templates/AKI navigation, responsive layouts, real project assets, original sample details and theme preferences, plus the retained AKI, Grotto and arcade regressions. Skardu's inherited AKI test file remains for provenance; integration checks exercise Skardu's actual controls. Evidence is ignored under `test-results/` and `playwright-report/`.
 
-The previous arcade source and assets have been removed from this project. Earlier versions remain recoverable through Git history.
+## Hosting
+
+Vercel uses repository-root `vercel.json`: `npm ci`, `npm run build`, static output `dist`. `SITE_BASE` defaults to `/` and must be unset for Vercel. Root HTML is Framefolio; each working project has its own document and return link. The old nested Framefolio gallery URL redirects to the primary website. Arcade hash routes remain supported.
+
+GitHub Pages uses the same primary site with `SITE_BASE=/SlowPlay/`. The workflow verifies both URL layouts; only `main` publishes Pages.
+
+To test Pages locally in PowerShell:
+
+```powershell
+$env:SITE_BASE='/SlowPlay/'
+npm run build
+npm run test:e2e -- --project=framefolio
+npm run preview
+```
+
+Open `http://127.0.0.1:4173/SlowPlay/`. Clear `SITE_BASE` before building for Vercel.
+
+## Preserved source
+
+`projects/manifest.json` records the original Framefolio homepage SHA and exact project snapshot SHAs, including how all eight original branches relate to these sources. Existing branch refs remain intact. The arcade snapshot includes both Island Drift branches and the later Rock Paper Scissors game. Kharpocho comes from its explorer subtree. The scenery-focus change was already merged into the retained AKI source.
+
+Framefolio's authored static files are under `apps/framefolio/site/`; its React footer and Tailwind styles rebuild from source. Historical README/package manifests remain alongside the workspace files. The original Sites hosting identity is not reused. The previous derivative gallery is removed from the deployed source so it cannot override Framefolio.
+
+Project READMEs, research, artwork provenance and license notices remain beside their code. Kharpocho's download archive is the original snapshot; current integrated source is in this repository. Grotto's reference-derived artwork retains its attribution and licensing caveats.

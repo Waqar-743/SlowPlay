@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/projects/framefolio-original/project.html", "destination": "/project.html", "permanent": true },
+    { "source": "/projects/framefolio-original", "destination": "/", "permanent": true }
+  ]
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F3EFE7">
+  <title>Project preview — Framefolio</title><meta name="description" content="Explore a Framefolio concept in full view. Browse the collection, switch between projects, or share a direct link.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;550;600;650&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="landing-v2.css">
+  <script src="projects.js" defer></script><script src="preview.js" defer></script><script src="preview-navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#preview">Skip to preview</a>
+  <header class="viewer-header wrap"><a class="wordmark" href="./"><img src="assets/favicon.svg" width="25" height="25" alt="">framefolio</a><div class="viewer-actions"><button id="copy-link" type="button">Copy link ↗</button><a href="./#collection">All projects ↗</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.8 13.2Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header>
+  <div id="preview-navigation" class="preview-navigation wrap"></div>
+  <main id="detail"><div class="project-intro wrap"><div><p id="project-category" class="eyebrow">SAMPLE CONCEPT</p><h1 id="project-title">Project preview</h1><p id="project-description"></p><p id="project-tools" class="project-tools"></p></div><span class="project-category">FULL VIEW ↗</span></div><div id="preview" class="view-frame"></div><p class="preview-caption">An original sample concept for the Framefolio collection.<br><a href="./#collection">Explore the rest of the archive ↗</a></p></main>
+  <footer class="detail-footer wrap"><span>FRAMEFOLIO / INDEPENDENT DESIGN COLLECTION</span><a href="https://github.com/Waqar-743" target="_blank" rel="noopener noreferrer">GitHub profile ↗<span class="sr-only"> (opens in a new tab)</span></a><a href="./#collection">All projects ↗</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
