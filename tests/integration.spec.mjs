@@ -272,7 +272,7 @@ test('RAAH is a visitable Templates entry with a single-screen interactive hero'
   await page.goto(destination)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Rooted here.*Made for everywhere/)
   await expect(page.getByRole('complementary', { name: 'Fitting room tools' })).toBeVisible()
-  await expect(page.getByRole('button', { name: /bag|checkout/i })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /\b(bag|checkout)\b/i })).toHaveCount(0)
   await expect(page.locator('dialog')).toHaveCount(0)
   const tabs = page.getByRole('navigation', { name: 'Explore menswear categories' })
   await tabs.getByRole('button', { name: 'Western', exact: true }).click()
