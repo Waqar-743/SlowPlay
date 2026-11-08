@@ -3,43 +3,6 @@
   "sampleCollection": false,
   "projects": [
     {
-      "slug": "mehr",
-      "title": "MEHR — Runway",
-      "category": "Templates",
-      "description": "A Pakistani fashion runway hero with six receding looks and a synchronized shoppable product sidebar.",
-      "thumbnail": "projects/mehr/preview.jpg",
-      "type": "template",
-      "tools": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Generated imagery"
-      ],
-      "featured": true,
-      "concept": false,
-      "destinationUrl": "projects/mehr/",
-      "searchTerms": [
-        "Mahr",
-        "MAhr"
-      ]
-    },
-    {
-      "slug": "raah",
-      "title": "RAAH — Spatial Fitting Room",
-      "category": "Templates",
-      "description": "A single-screen Pakistani menswear hero with a spatial garment arc, model scan transitions and a glass sidebar.",
-      "thumbnail": "projects/raah/assets/preview.jpg",
-      "type": "template",
-      "tools": [
-        "HTML",
-        "CSS",
-        "Vanilla JavaScript"
-      ],
-      "featured": true,
-      "concept": false,
-      "destinationUrl": "projects/raah/"
-    },
-    {
       "slug": "aki",
       "title": "AKI",
       "category": "Templates",
@@ -120,122 +83,41 @@
       "destinationUrl": "projects/kharpocho/"
     },
     {
-      "slug": "forma",
-      "title": "Forma Studio",
-      "category": "Websites",
-      "description": "Architecture with a quieter point of view.",
-      "thumbnail": "assets/forma.svg",
-      "type": "website",
-      "tools": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "featured": true,
-      "concept": true
-    },
-    {
-      "slug": "morrow",
-      "title": "Meet Morrow",
-      "category": "3D Characters",
-      "description": "A little explorer. A lot of personality.",
-      "thumbnail": "assets/morrow.png",
-      "type": "render",
-      "tools": [
-        "AI-generated concept",
-        "3D art direction"
-      ],
-      "featured": true,
-      "concept": true
-    },
-    {
-      "slug": "orbit",
-      "title": "Orbit / First impressions",
-      "category": "Hero Sections",
-      "description": "An experiment in form, type, and motion.",
-      "thumbnail": "assets/orbit.svg",
-      "type": "hero",
-      "tools": [
-        "HTML",
-        "CSS",
-        "Original motion"
-      ],
-      "featured": false,
-      "concept": true
-    },
-    {
-      "slug": "folio",
-      "title": "The Quiet Folio",
+      "slug": "raah",
+      "title": "RAAH — Spatial Fitting Room",
       "category": "Templates",
-      "description": "Room for your work to do the talking.",
-      "thumbnail": "assets/folio.svg",
+      "description": "A single-screen Pakistani menswear hero with a spatial garment arc, model scan transitions and a glass sidebar.",
+      "thumbnail": "projects/raah/assets/preview.jpg",
       "type": "template",
       "tools": [
         "HTML",
         "CSS",
-        "Responsive layout"
+        "Vanilla JavaScript"
       ],
-      "featured": false,
-      "concept": true
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/raah/"
     },
     {
-      "slug": "fieldnotes",
-      "title": "Fieldnotes Journal",
-      "category": "Websites",
-      "description": "An editorial home for things worth noticing.",
-      "thumbnail": "assets/fieldnotes.svg",
-      "type": "website",
-      "tools": [
-        "HTML",
-        "CSS",
-        "Editorial design"
-      ],
-      "featured": false,
-      "concept": true
-    },
-    {
-      "slug": "pebble",
-      "title": "Pebble & Company",
-      "category": "3D Characters",
-      "description": "Small shapes, quite a character.",
-      "thumbnail": "assets/pebble.png",
-      "type": "render",
-      "tools": [
-        "AI-generated concept",
-        "Character art direction"
-      ],
-      "featured": false,
-      "concept": true
-    },
-    {
-      "slug": "archive",
-      "title": "Archive / Type in motion",
-      "category": "Hero Sections",
-      "description": "A bold introduction with nothing to hide.",
-      "thumbnail": "assets/archive.svg",
-      "type": "hero",
-      "tools": [
-        "HTML",
-        "CSS",
-        "Typography"
-      ],
-      "featured": false,
-      "concept": true
-    },
-    {
-      "slug": "mono",
-      "title": "Mono Portfolio",
+      "slug": "mehr",
+      "title": "MEHR — Runway",
       "category": "Templates",
-      "description": "A warm, minimal canvas for creative work.",
-      "thumbnail": "assets/mono.svg",
+      "description": "A Pakistani fashion runway hero with six receding looks and a synchronized shoppable product sidebar.",
+      "thumbnail": "projects/mehr/preview.jpg",
       "type": "template",
       "tools": [
         "HTML",
         "CSS",
-        "Responsive layout"
+        "JavaScript",
+        "Generated imagery"
       ],
-      "featured": false,
-      "concept": true
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/mehr/",
+      "searchTerms": [
+        "Mahr",
+        "MAhr"
+      ]
     }
   ]
 }
