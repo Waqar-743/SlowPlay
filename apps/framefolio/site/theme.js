@@ -3,14 +3,14 @@
   const storageKey = 'framefolio-theme';
   const validModes = ['light', 'dark', 'system'];
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  let mode = 'system';
+  let mode = 'light';
   try { const saved = localStorage.getItem(storageKey); if (validModes.includes(saved)) mode = saved; } catch {}
 
   function apply() {
     const theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themePreference = mode;
-    const color = theme === 'dark' ? '#191815' : '#F3EFE7';
+    const color = theme === 'dark' ? '#100e16' : '#ffffff';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = color;
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
@@ -36,6 +36,6 @@
   });
   media.addEventListener('change', () => { if (mode === 'system') apply(); });
   window.addEventListener('storage', event => {
-    if (event.key === storageKey || event.key === null) { mode = validModes.includes(event.newValue) ? event.newValue : 'system'; apply(); }
+    if (event.key === storageKey || event.key === null) { mode = validModes.includes(event.newValue) ? event.newValue : 'light'; apply(); }
   });
 })();

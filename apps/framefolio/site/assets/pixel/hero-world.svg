@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="An original pixel motion studio with floating platforms, a coral companion and playful browser graphics"><title>An original pixel motion studio with floating platforms, a coral companion and playful browser graphics</title><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#17121f" opacity=".14"/></pattern></defs>
+<path d="M32 36h836v528H32Z" fill="url(#dots)"/>
+<ellipse cx="457" cy="535" rx="295" ry="29" fill="#17121f" opacity=".06"/>
+<path d="M192 144h560v322H192Z" fill="#c6f432"/>
+<path d="M156 100h572v340H156Z" fill="white" stroke="#17121f" stroke-width="4"/>
+<path d="M156 100h572v46H156Z" fill="#17121f"/>
+<rect x="176" y="118" width="10" height="10" fill="#ff6b4a"/><rect x="195" y="118" width="10" height="10" fill="#ffd23f"/><rect x="214" y="118" width="10" height="10" fill="#c6f432"/>
+<text x="258" y="128" fill="#f3eee3" font-family="monospace" font-size="12" letter-spacing="2">DOT / MOTION STUDIO</text>
+<path d="M678 119h20v10h-20Z" fill="#6c6477"/>
+<path d="M180 168h524v246H180Z" fill="#f4f2ea"/>
+<path d="M180 168h524v246H180Z" fill="url(#dots)"/>
+<path d="M214 354h198v16H214Z" fill="#17121f"/><path d="M214 354h198v7H214Z" fill="#ff6b4a"/>
+<path d="M494 314h156v16H494Z" fill="#17121f"/><path d="M494 314h156v7H494Z" fill="#58c8ff"/>
+<path d="M350 387h154v14H350Z" fill="#17121f"/><path d="M350 387h154v6H350Z" fill="#c6f432"/>
+<path d="M230 208h56v8h-56Zm0 16h94v8h-94Z" fill="#17121f" opacity=".13"/>
+<path d="M614 370h64v8h-64Zm-20 16h84v8h-84Z" fill="#17121f" opacity=".13"/>
+<path d="M416 205h52v8h24v8h16v16h8v16h8v20h-8v16h-12" fill="none" stroke="#17121f" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="m492 282 14 8 8-14" fill="none" stroke="#17121f" stroke-width="3"/>
+<g transform="translate(540 244) scale(4)" shape-rendering="crispEdges"><path d="M5 0h6v1h2v2h1v2h1v8h-2v2H3v-2H1V5h1V3h1V1h2Z" fill="#17121f"/><path d="M5 1h6v1h2v3h1v7h-2v2H4v-2H2V5h1V2h2Z" fill="#ff6b4a"/><path d="M4 4h2v3H4Zm6 0h2v3h-2Z" fill="#17121f"/><path d="M7 8h2v1H7Z" fill="#17121f"/><path d="M4 10h2v1H4Zm7 0h1v1h-1Z" fill="#ffad94"/></g><g transform="translate(650 50) scale(6)" shape-rendering="crispEdges"><path d="M6 0h8v2h2v2h2v4h2v4H0V8h2V4h2V2h2Z" fill="#17121f"/><path d="M6 2h8v2h2v4H4V4h2Z" fill="#58c8ff"/><path d="M6 4h2v2H6Z" fill="white"/><path d="M2 8h16v2H2Z" fill="#c6f432"/><path d="M4 12h2v2H4zm10 0h2v2h-2Z" fill="#17121f"/><path d="M8 14h4v2H8Z" fill="#ff6b4a"/></g><path d="M119 190h6v9h9v6h-9v9h-6v-9h-9v-6h9Z" fill="#c6f432" shape-rendering="crispEdges"/><path d="M776 330h8v12h12v8h-12v12h-8v-12h-12v-8h12Z" fill="#ff6b4a" shape-rendering="crispEdges"/><path d="M466 40h4v6h6v4h-6v6h-4v-6h-6v-4h6Z" fill="#ff5498" shape-rendering="crispEdges"/><path d="M676 474h4v6h6v4h-6v6h-4v-6h-6v-4h6Z" fill="#58c8ff" shape-rendering="crispEdges"/>
+<g transform="translate(86 400)"><path d="M8 8h172v76H8Z" fill="#17121f"/><rect width="172" height="76" rx="9" fill="#ff5498" stroke="#17121f" stroke-width="3"/><text x="20" y="30" fill="#17121f" font-family="monospace" font-weight="bold" font-size="13">100% PLAYFUL</text><path d="M20 44h95v7H20Z" fill="#17121f" opacity=".28"/><path d="M130 20h18v18h-18Z" fill="white"/><path d="M136 26h6v6h-6Z" fill="#17121f"/></g>
+<g transform="translate(590 416)"><path d="M6 6h204v66H6Z" fill="#17121f"/><rect width="204" height="66" rx="9" fill="#c6f432" stroke="#17121f" stroke-width="3"/><path d="m22 23 12 10-12 10m34-20L44 33l12 10" fill="none" stroke="#17121f" stroke-width="4"/><text x="76" y="38" fill="#17121f" font-family="monospace" font-size="13" font-weight="bold">MADE TO MOVE</text></g>
+<g transform="translate(748 194) scale(.72)" shape-rendering="crispEdges"><path d="M8 0h8v8h8v8h8v8h8v8h8v8h8v8h8v8h8v8h8v8H56v8h8v16H48V80H32v16H16V8H8Z" fill="#17121f"/><path d="M24 24h8v8h8v8h8v8h8v8h8v8H48v8H32v8h-8Z" fill="white"/></g>
+</svg>
