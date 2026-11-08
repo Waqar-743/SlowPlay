@@ -1,18 +1,18 @@
 # Framefolio
 
-The original Framefolio site is the primary website at `/`. Its collection contains seven working projects alongside eight clearly labeled design samples. AKI appears in the Templates section and opens its own experience; it does not replace the homepage.
+Framefolio is the primary website at `/`. The illustrated pixel homepage has its own original SVG artwork, interactive Dot playground, and animated GIF. It does not embed or repeat collection projects. The separate template gallery at `/templates.html` contains the seven authored working projects, complete previews, and gallery controls. All projects remain available at their original standalone URLs. The former `/components.html` address redirects to templates with its filters and anchor preserved.
 
 | Experience | Source | URL |
 | --- | --- | --- |
 | Framefolio primary website | `apps/framefolio` | `/` |
-| Framefolio sample previews | `apps/framefolio/site/project.html` | `/project.html?project=forma` and other sample slugs |
-| MEHR runway hero | `projects/mehr` | `/projects/mehr/` |
-| RAAH hero template | `projects/raah` | `/projects/raah/` |
+| Dedicated template gallery | `apps/framefolio/site/templates.html` | `/templates.html` |
 | AKI template | `projects/aki` | `/projects/aki/` |
 | Grotto | `projects/grotto` | `/projects/grotto/` |
 | Skardu | `projects/skardu` | `/projects/skardu/` |
-| SlowPlay Arcade | `projects/arcade` | `/projects/arcade/` |
+| SlowPlay hero | `projects/arcade` | `/projects/arcade/` |
 | Kharpocho Explorer | `projects/kharpocho` | `/projects/kharpocho/` |
+| RAAH Spatial Fitting Room | `projects/raah` | `/projects/raah/` |
+| MEHR Runway | `projects/mehr` | `/projects/mehr/` |
 
 ## Run and verify
 
@@ -24,7 +24,11 @@ npm run build
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/`. The root build first compiles Framefolio, copies its output to `dist/`, and then adds the seven project builds under `dist/projects/`. The project builds never write the primary `dist/index.html`.
+Open `http://127.0.0.1:4173/`. The root build first compiles Framefolio, copies its output to `dist/`, and then adds the seven project builds under `dist/projects/`. The AKI build never writes the primary `dist/index.html`.
+
+RAAH and MEHR retain their original single-screen designs from repository commit `0a54bb3f676da37afbe5c2d92597a7badb069469`. The gallery also finds MEHR when searching for “Mahr”. SlowPlay publishes only its original pixel-forest hero and atmosphere controls; its catalogue, featured projects, game routes, navigation and footer are absent from the template. The historical game source remains available in the repository. RAAH, MEHR and SlowPlay omit the injected return arrow to keep their authored hero composition intact.
+
+On machines with limited disk space, set `FRAMEFOLIO_BUILD_CACHE` to a dedicated temporary directory on another drive. Project compilation uses that directory while the final website still goes to `dist/`. The default build and hosting behavior stay the same.
 
 ```sh
 npm run lint
@@ -34,11 +38,17 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Browser tests check the native Framefolio collection, Templates/AKI navigation, responsive layouts, real project assets, original sample details and theme preferences, plus the retained AKI, Grotto and arcade regressions. Skardu's inherited AKI test file remains for provenance; integration checks exercise Skardu's actual controls. Evidence is ignored under `test-results/` and `playwright-report/`.
+Browser tests check strict homepage/gallery separation, original SVG and multi-frame GIF assets, the homepage playground, gallery search/filter/history, complete desktop/mobile preview geometry, actual in-frame controls, global Live/Stills mode, single-scene lifecycle, reduced motion, keyboard access, responsive layouts, theme preferences and direct project navigation. They also cover RAAH/MEHR interactions and SlowPlay's hero-only scope. The retained AKI and Grotto regressions remain available. Historical arcade game browser tests are archived with their source and are not run against the hero-only public page; game logic unit tests remain available. Skardu's inherited AKI test file remains for provenance; integration checks exercise Skardu's actual controls. Evidence is ignored under `test-results/` and `playwright-report/`.
+
+Live previews keep the complete logical desktop canvas (1440 × 900) or mobile canvas (390 × 844) visible with proportional scaling. The preview remains scrollable and interactive. Only one scene runs at a time; leaving the viewport or hiding the tab unloads it. Stop unloads the scene, and Restart begins again. Reduced motion shows an authentic still with an explicit Play control. Enlarge stays on the current page. The embedded projects hide the standalone return arrow, preserving the authored design.
+
+Homepage artwork is original and independent of the template collection. Regenerate its SVG icons, mascot, scene and animated GIF with `python scripts/create-pixel-assets.py`. Bricolage Grotesque, Silkscreen, the ink/lime palette, dotted texture and pressed controls follow the reference design direction; the artwork and homepage copy belong to Framefolio.
+
+Preview stills are captured from the actual local projects. To refresh them after a project changes, build, run the preview server, then run `node scripts/capture-previews.mjs`. The script accepts `PREVIEW_ORIGIN` and `PREVIEW_OUTPUT` for alternate server and output locations, and a comma-separated `PREVIEW_SLUGS` to capture only selected projects.
 
 ## Hosting
 
-Vercel uses repository-root `vercel.json`: `npm ci`, `npm run build`, static output `dist`. `SITE_BASE` defaults to `/` and must be unset for Vercel. Root HTML is Framefolio; each working project has its own document and return link. The old nested Framefolio gallery URL redirects to the primary website. Arcade hash routes remain supported.
+Vercel uses repository-root `vercel.json`: `npm ci`, `npm run build`, static output `dist`. `SITE_BASE` defaults to `/` and must be unset for Vercel. Root HTML is Framefolio; each working project has its own document. Hero-only templates omit added navigation. The old nested Framefolio gallery URL redirects to the primary website. Legacy arcade hashes open the SlowPlay hero.
 
 GitHub Pages uses the same primary site with `SITE_BASE=/SlowPlay/`. The workflow verifies both URL layouts; only `main` publishes Pages.
 

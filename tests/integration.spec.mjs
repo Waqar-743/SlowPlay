@@ -1,11 +1,10 @@
 import { test, expect } from '@playwright/test'
-import { readFileSync } from 'node:fs'
-const collectionProjects = JSON.parse(readFileSync(new URL('../apps/framefolio/site/collection.json', import.meta.url), 'utf8')).projects
-const galleryCount = collectionProjects.length
-const templateCount = collectionProjects.filter(project => project.category === 'Templates').length
 
 const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
+const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
+const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
+const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'kharpocho', 'raah', 'mehr']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -13,14 +12,10 @@ test.beforeEach(async ({ page, baseURL }) => {
   internalFailures.set(page, failures)
   page.on('pageerror', error => failures.push(error.message))
   page.on('response', response => {
-    if (new URL(response.url()).origin === origin && response.status() >= 400) {
-      failures.push(`${response.status()} ${response.url()}`)
-    }
+    if (new URL(response.url()).origin === origin && response.status() >= 400) failures.push(`${response.status()} ${response.url()}`)
   })
   page.on('requestfailed', request => {
-    if (new URL(request.url()).origin === origin && request.failure()?.errorText !== 'net::ERR_ABORTED') {
-      failures.push(`${request.failure()?.errorText} ${request.url()}`)
-    }
+    if (new URL(request.url()).origin === origin && request.failure()?.errorText !== 'net::ERR_ABORTED') failures.push(`${request.failure()?.errorText} ${request.url()}`)
   })
 })
 
@@ -36,188 +31,322 @@ async function decodedImages(page, selector = 'img') {
 
 async function expectFramefolioHome(page) {
   await expect(page).toHaveTitle(/Framefolio/i)
-  await expect(page.locator('#hero-title')).toHaveText(/Websites, templates,.*and 3D characters/)
-  await expect(page.locator('.hero')).toHaveCount(0)
-  await expect(galleryCards(page)).toHaveCount(galleryCount)
+  await expect(page.locator('#hero-title')).toBeVisible()
+  await expect(page.locator('#pixel-wordmark')).toBeVisible()
+  await expect(page.locator('main iframe, main .project-card, main .live-preview')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /^Templates\b/ }).first()).toBeVisible()
 }
 
-test('original Framefolio is the homepage, searches all projects and includes AKI under Templates', async ({ page, baseURL }) => {
+function gifFrameCount(bytes) {
+  expect(bytes.subarray(0, 6).toString()).toMatch(/^GIF8[79]a$/)
+  let cursor = 13
+  const packed = bytes[10]
+  if (packed & 0x80) cursor += 3 * (1 << ((packed & 7) + 1))
+  let frames = 0
+  const skipBlocks = () => {
+    while (cursor < bytes.length) {
+      const size = bytes[cursor++]
+      if (!size) return
+      cursor += size
+    }
+  }
+  while (cursor < bytes.length) {
+    const block = bytes[cursor++]
+    if (block === 0x3b) break
+    if (block === 0x21) { cursor++; skipBlocks(); continue }
+    if (block !== 0x2c) throw new Error('Invalid GIF block')
+    const imagePacked = bytes[cursor + 8]
+    cursor += 9
+    if (imagePacked & 0x80) cursor += 3 * (1 << ((imagePacked & 7) + 1))
+    cursor++
+    skipBlocks()
+    frames++
+  }
+  return frames
+}
+
+test('the illustrated homepage and templates gallery keep their own content', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
   await expectFramefolioHome(page)
+  await expect(page.locator('main')).not.toContainText(/\bAKI\b|\bGrotto\b|\bSkardu\b|SlowPlay|Kharpocho|\bRAAH\b|\bMEHR\b|\bMahr\b/i)
+  await expect(page.locator('main a[href*="projects/"], main img[src*="previews/"]')).toHaveCount(0)
   await decodedImages(page)
+  const gif = page.locator('#hero-gif')
+  await expect(gif).toHaveCount(1)
+  const animation = await page.request.get(await gif.getAttribute('data-animation-src') || await gif.getAttribute('src'))
+  expect(animation.ok()).toBe(true)
+  expect(gifFrameCount(await animation.body())).toBeGreaterThan(1)
+  await page.getByRole('link', { name: /^Templates\b/ }).first().click()
+  await expect(page).toHaveURL(/templates\.html/)
+  await expect(page.locator('#template-title')).toBeVisible()
+  await expect(page.locator('aside, #about, #featured, .closing-section, .home-playground, .library-sidebar')).toHaveCount(0)
+  await expect(galleryCards(page)).toHaveCount(authoredSlugs.length)
+  expect(await galleryCards(page).evaluateAll(cards => cards.map(card => card.dataset.projectSlug))).toEqual(authoredSlugs)
+  for (const slug of authoredSlugs) await expect(previewFor(page, slug)).toHaveCount(1)
+  await expect(page.locator('#project-grid')).not.toContainText(/Forma Studio|Meet Morrow|Quiet Folio|Pebble|Fieldnotes|Mono Portfolio/)
+  await decodedImages(page, '#project-grid img')
+  expect(await page.locator('#project-grid img').evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === 'contain' && image.naturalWidth / image.naturalHeight === 1440 / 900))).toBe(true)
+})
+
+test('the original homepage playground responds without embedding collection projects', async ({ page }) => {
+  await page.goto('./')
+  const stage = page.locator('#motion-stage')
+  await stage.scrollIntoViewIfNeeded()
+  await page.locator('[data-scene-mode="dusk"]').click()
+  await expect(stage).toHaveAttribute('data-mode', 'dusk')
+  await expect(page.locator('[data-scene-mode="dusk"]')).toHaveAttribute('aria-pressed', 'true')
+  const paused = await stage.getAttribute('data-paused')
+  await page.locator('[data-motion-toggle]').click()
+  await expect(stage).toHaveAttribute('data-paused', paused === 'true' ? 'false' : 'true')
+  await page.locator('[data-burst]').click()
+  await expect(page.locator('.pixel-particle').first()).toBeVisible()
+  await expect(page.locator('main iframe, main .project-card')).toHaveCount(0)
+})
+
+test('the former collection address redirects with its filters intact', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./components.html?category=templates&q=AKI#aki')
+  await expect(page).toHaveURL(/templates\.html\?category=templates&q=AKI#aki/)
+  await expect(galleryCards(page)).toHaveCount(1)
+  await expect(page.locator('#search')).toHaveValue('AKI')
+})
+
+test('search, categories, sorting, reset and browser Back preserve browsing state', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./templates.html')
   const cards = galleryCards(page)
-  const search = page.getByRole('searchbox', { name: 'Search the collection' })
+  const search = page.locator('#search')
+  await search.fill('Mahr')
+  await expect(cards).toHaveCount(1)
+  await expect(cards).toHaveAttribute('data-project-slug', 'mehr')
   await search.fill('Grotto')
   await expect(cards).toHaveCount(1)
   await expect(cards).toContainText('Grotto')
+  await expect(page).toHaveURL(/q=Grotto/)
   await search.fill('no-project-has-this-name')
   await expect(cards).toHaveCount(0)
   await expect(page.locator('#empty-state')).toBeVisible()
   await search.fill('')
-  await expect(cards).toHaveCount(galleryCount)
-  const templatesFilter = page.locator('#category-navigation').getByRole('button', { name: 'Show Templates', exact: true })
-  await templatesFilter.click()
-  await expect(templatesFilter).toHaveAttribute('aria-pressed', 'true')
-  await expect(cards).toHaveCount(templateCount)
-  const akiCard = cards.filter({ has: page.getByRole('heading', { name: 'AKI', exact: true }) })
-  await expect(akiCard).toHaveCount(1)
-  await expect(akiCard.locator('.project-category')).toHaveText('Templates')
-  const akiURL = new URL('projects/aki/', baseURL).href
-  expect(new URL(await akiCard.getByRole('link').getAttribute('href'), page.url()).href).toBe(akiURL)
-  await page.locator('#category-navigation').getByRole('button', { name: 'Show All work', exact: true }).click()
-  await expect(cards).toHaveCount(galleryCount)
-  const akiTemplate = page.locator('#templates #aki-template')
-  await akiTemplate.scrollIntoViewIfNeeded()
-  await expect(akiTemplate).toBeVisible()
-  await expect(akiTemplate).toContainText('AKI')
-  const templateLink = akiTemplate.getByRole('link', { name: 'Open AKI template in a new tab', exact: true })
-  await expect(templateLink).toBeVisible()
-  expect(new URL(await templateLink.getAttribute('href'), page.url()).href).toBe(akiURL)
+  await visibleCategory(page, 'Templates').click()
+  await expect(cards).toHaveCount(3)
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'raah', 'mehr'])
+  await expect(visibleCategory(page, 'Templates')).toHaveAttribute('aria-pressed', 'true')
+  await visibleCategory(page, 'Hero Sections').click()
+  await expect(cards).toHaveCount(3)
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['grotto', 'skardu', 'arcade'])
+  await expect(page.locator('button[data-category="Websites"]')).toHaveCount(0)
+  await expect(page).toHaveURL(/category=hero-sections/)
+  await page.goBack()
+  await expect(cards).toHaveCount(3)
+  await expect(previewFor(page, 'aki')).toHaveCount(1)
+  await page.locator('#reset-filters').click()
+  await expect(cards).toHaveCount(authoredSlugs.length)
+  await page.locator('#sort').selectOption('az')
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'grotto', 'kharpocho', 'mehr', 'raah', 'skardu', 'arcade'])
+  await expect(page.locator('#result-count')).toContainText('7')
+  await page.reload()
+  await expect(page.locator('#sort')).toHaveValue('az')
 })
 
-test('the original homepage and collection fit desktop and narrow touch layouts', async ({ page }) => {
-  await page.goto('./')
-  await expectFramefolioHome(page)
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
-    await page.setViewportSize(viewport)
-    await expect(page.getByRole('searchbox', { name: 'Search the collection' })).toBeVisible()
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-    const cards = galleryCards(page)
-    await expect(cards).toHaveCount(galleryCount)
-    for (const card of await cards.all()) {
-      const link = card.getByRole('link')
-      await link.scrollIntoViewIfNeeded()
-      await expect(link).toBeVisible()
-      const box = await link.boundingBox()
-      expect(box.width).toBeGreaterThanOrEqual(44)
-      expect(box.height).toBeGreaterThanOrEqual(44)
-    }
-    const akiTemplate = page.locator('#templates #aki-template')
-    await akiTemplate.scrollIntoViewIfNeeded()
-    const templateAction = akiTemplate.locator('.v3-inline-link')
-    await expect(templateAction).toHaveAccessibleName(/Open AKI template/)
-    await expect(templateAction).toBeVisible()
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-  }
+test('the complete live design fits its preview and actual controls work in place', async ({ page, context }) => {
+  await page.goto('./templates.html?category=templates')
+  const preview = previewFor(page, 'aki')
+  await preview.scrollIntoViewIfNeeded()
+  const iframe = preview.locator('iframe')
+  await expect(iframe).toHaveCount(1)
+  const scene = iframe.contentFrame()
+  await expect(scene.getByRole('heading', { level: 1 })).toHaveText(/Let the world.*fall quiet/)
+  const desktop = await iframe.evaluate(element => ({
+    width: element.contentWindow.innerWidth,
+    height: element.contentWindow.innerHeight,
+    rect: { width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height },
+    stage: { width: element.parentElement.getBoundingClientRect().width, height: element.parentElement.getBoundingClientRect().height },
+  }))
+  expect(desktop.width).toBe(1440)
+  expect(desktop.height).toBe(900)
+  expect(desktop.rect.width / desktop.rect.height).toBeCloseTo(1440 / 900, 2)
+  expect(Math.abs(desktop.rect.width - desktop.stage.width)).toBeLessThanOrEqual(1)
+  expect(Math.abs(desktop.rect.height - desktop.stage.height)).toBeLessThanOrEqual(1)
+  await scene.getByRole('button', { name: 'Switch to dusk', exact: true }).click()
+  await expect(scene.locator('.hero')).toHaveAttribute('data-mode', 'dusk')
+  await page.screenshot({ path: 'test-results/pixel-v2/components-live-1440.png' })
+  await preview.getByRole('button', { name: 'Enlarge AKI preview', exact: true }).click()
+  await expect(preview).toHaveClass(/is-expanded/)
+  await page.keyboard.press('Escape')
+  await expect(preview).not.toHaveClass(/is-expanded/)
+  await expect(preview.getByRole('button', { name: 'Enlarge AKI preview', exact: true })).toBeFocused()
+  await preview.getByRole('button', { name: 'Show AKI mobile preview', exact: true }).click()
+  await expect.poll(() => preview.locator('iframe').evaluate(element => element.contentWindow.innerWidth)).toBe(390)
+  await expect.poll(() => preview.locator('iframe').evaluate(element => element.contentWindow.innerHeight)).toBe(844)
+  const mobileBox = await preview.locator('iframe').boundingBox()
+  expect(mobileBox.width / mobileBox.height).toBeCloseTo(390 / 844, 2)
+  expect(context.pages()).toHaveLength(1)
+  await preview.locator('.lp-play').click()
+  await expect(preview.locator('iframe')).toHaveCount(0)
+  await expect(preview.locator('img')).toBeVisible()
 })
 
-test('original sample previews retain theme controls and relative query routing at the main root', async ({ page, baseURL }) => {
+test('gallery selection and the still mode keep at most one live scene mounted', async ({ page }) => {
+  await page.goto('./templates.html')
+  const aki = previewFor(page, 'aki')
+  await aki.scrollIntoViewIfNeeded()
+  await expect(aki.locator('iframe')).toHaveCount(1)
+  const grotto = previewFor(page, 'grotto')
+  await grotto.locator('.lp-play').click()
+  await expect(grotto.locator('iframe')).toHaveCount(1)
+  await expect(aki.locator('iframe')).toHaveCount(0)
+  await expect(page.locator('.live-preview iframe')).toHaveCount(1)
+  await page.locator('button[data-preview-mode="still"]').click()
+  await expect(page.locator('button[data-preview-mode="still"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.live-preview iframe')).toHaveCount(0)
+  await expect(grotto.locator('img')).toBeVisible()
+  await page.locator('button[data-preview-mode="live"]').click()
+  await expect(page.locator('button[data-preview-mode="live"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.live-preview iframe')).toHaveCount(1)
+  await page.locator('button[data-preview-mode="still"]').click()
+  await aki.getByRole('button', { name: 'Show AKI mobile preview', exact: true }).click()
+  await expect(page.locator('button[data-preview-mode="live"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => aki.locator('iframe').evaluate(element => element.contentWindow.innerWidth)).toBe(390)
+})
+
+test('reduced motion keeps a complete still until the visitor chooses to play', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./templates.html?category=templates')
+  const preview = previewFor(page, 'aki')
+  await preview.scrollIntoViewIfNeeded()
+  await decodedImages(page, '#project-grid img')
+  await expect(preview.locator('iframe')).toHaveCount(0)
+  await expect(preview.locator('img')).toBeVisible()
+  expect(await preview.locator('img').evaluate(image => getComputedStyle(image).objectFit)).toBe('contain')
+  await preview.locator('.lp-play').click()
+  await expect(preview.locator('iframe')).toHaveCount(1)
+  await expect(preview.locator('iframe').contentFrame().getByRole('heading', { level: 1 })).toHaveText(/Let the world.*fall quiet/)
+})
+
+test('appearance persists between pages and keyboard search can be cleared', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
-  await expectFramefolioHome(page)
   const previousTheme = await page.locator('html').getAttribute('data-theme')
   const nextTheme = previousTheme === 'dark' ? 'light' : 'dark'
   await page.locator('[data-theme-toggle]').first().click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme)
-  const detailLink = page.locator('a[href="project.html?project=forma"]').first()
-  expect(await detailLink.getAttribute('href')).toBe('project.html?project=forma')
-  // Native gallery links open new tabs; resolve their actual relative destination here.
-  await page.goto(new URL(await detailLink.getAttribute('href'), page.url()).href)
-  await expect(page).toHaveURL(new URL('project.html?project=forma', baseURL).href)
-  await expect(page.locator('#project-title')).toHaveText('Forma Studio')
-  await expect(page.locator('#preview .demo-forma')).toBeVisible()
-  await expect(page.locator('#project-category')).toHaveText('WEBSITES / SAMPLE CONCEPT')
+  await page.goto('./templates.html')
   await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme)
-  await expect(page.getByLabel('Browse projects')).toBeVisible()
-  await decodedImages(page)
-  await page.locator('.viewer-header .wordmark').click()
-  await expect(page).toHaveURL(baseURL)
-  await expectFramefolioHome(page)
+  await page.keyboard.press('/')
+  await expect(page.locator('#search')).toBeFocused()
+  await page.keyboard.type('AKI')
+  await expect(galleryCards(page)).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#search')).toHaveValue('')
+  await expect(galleryCards(page)).toHaveCount(authoredSlugs.length)
 })
 
-test('MEHR is available in Templates and opens only its runway hero and product rail', async ({ page, baseURL }) => {
+test('the landing page and complete previews fit desktop and narrow touch layouts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./')
-  await expectFramefolioHome(page)
-  await page.locator('#category-navigation').getByRole('button', { name: 'Show Templates', exact: true }).click()
-  const mehrCard = galleryCards(page).filter({ has: page.locator('a[href="projects/mehr/"]') })
-  await expect(mehrCard).toHaveCount(1)
-  await expect(mehrCard.locator('.project-category')).toHaveText('Templates')
-  const destination = new URL('projects/mehr/', baseURL).href
-  expect(new URL(await mehrCard.getByRole('link').getAttribute('href'), page.url()).href).toBe(destination)
-  const shelf = page.locator('#templates #mehr-template')
-  await shelf.scrollIntoViewIfNeeded()
-  await expect(shelf).toBeVisible()
-  const previewLink = shelf.getByRole('link', { name: 'Open MEHR template in a new tab', exact: true })
-  await expect(previewLink).toBeVisible()
-  await expect(previewLink).toHaveAttribute('target', '_blank')
-  expect(new URL(await previewLink.getAttribute('href'), page.url()).href).toBe(destination)
-
-  await page.goto(destination)
-  await expect(page).toHaveTitle(/MEHR/)
-  await expect(page.locator('#wait')).toBeHidden()
-  await expect(page.locator('header, nav, footer')).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Back to Framefolio', exact: true })).toHaveCount(0)
-  await expect(page.locator('#stage')).toBeVisible()
-  await expect(page.locator('#rail')).toBeVisible()
-  await expect(page.locator('#line .m')).toHaveCount(6)
-  await expect(page.locator('#rail .card')).toHaveCount(12)
-  await expect(page.locator('#lookStatus')).toContainText(/Look 1 of 6: Noor/)
-  await page.locator('#shopLook').click()
-  const panel = page.locator('#panel')
-  await expect(panel).toBeVisible()
-  await expect(panel).toContainText('Noor Lawn Kurta')
-  await expect(panel).toContainText('Noor Organza Dupatta')
-  await page.keyboard.press('Escape')
-  await expect(panel).toBeHidden()
-  await page.locator('#next').click()
-  await expect(page.locator('#lookStatus')).toContainText(/Look 2 of 6: Saba/)
-  await page.locator('#shopLook').click()
-  await expect(panel).toContainText('Saba Silk Kurta')
-  await expect(panel).toContainText('Saba Organza Dupatta')
-  await expect(panel).not.toContainText('Noor Lawn Kurta')
-  await page.keyboard.press('Escape')
-  for (const number of [3, 4, 5, 6, 1]) {
-    await page.locator('#next').click()
-    await expect(page.locator('#lookStatus')).toContainText(`Look ${number} of 6:`)
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport)
+    await page.goto('./')
+    await expect(page.locator('#hero-title')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    await decodedImages(page)
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.screenshot({ path: `test-results/pixel-v2/home-${viewport.width}.png` })
+    await page.goto('./templates.html')
+    await expect(page.locator('#search')).toBeVisible()
+    await expect(galleryCards(page)).toHaveCount(authoredSlugs.length)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    const preview = previewFor(page, 'aki')
+    await preview.scrollIntoViewIfNeeded()
+    await decodedImages(page, '#project-grid img')
+    await expect(preview.locator('img')).toBeVisible()
+    const image = await preview.locator('img').boundingBox()
+    expect(image.x).toBeGreaterThanOrEqual(0)
+    expect(image.x + image.width).toBeLessThanOrEqual(viewport.width + 1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    await page.screenshot({ path: `test-results/pixel-v2/components-${viewport.width}.png` })
   }
-  await page.locator('#stage').focus()
-  await page.keyboard.press('ArrowLeft')
-  await expect(page.locator('#lookStatus')).toContainText(/Look 6 of 6: Surkh/)
 })
 
-test('MEHR fills desktop, narrow mobile and short landscape viewports without extra sections', async ({ page, baseURL }) => {
-  await page.goto(new URL('projects/mehr/', baseURL).href)
-  await expect(page.locator('#wait')).toBeHidden()
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 820, height: 390 }]) {
-    await page.setViewportSize(viewport)
-    await expect(page.locator('#stage')).toBeVisible()
-    await expect(page.locator('#rail')).toBeVisible()
-    await expect.poll(() => page.evaluate(() => {
-      const main = document.querySelector('main').getBoundingClientRect()
-      return Math.abs(main.top) <= 1 && Math.abs(main.bottom - innerHeight) <= 1 &&
-        document.documentElement.scrollWidth <= innerWidth + 1 &&
-        document.documentElement.scrollHeight <= innerHeight + 1
-    })).toBe(true)
-    const stage = await page.locator('#stage').boundingBox()
-    const rail = await page.locator('#rail').boundingBox()
-    if (viewport.width > 820) {
-      expect(Math.abs(stage.x + stage.width - rail.x)).toBeLessThanOrEqual(1)
-      expect(Math.abs(stage.y - rail.y)).toBeLessThanOrEqual(1)
-    } else {
-      expect(Math.abs(stage.y + stage.height - rail.y)).toBeLessThanOrEqual(1)
-      expect(Math.abs(rail.x)).toBeLessThanOrEqual(1)
-      expect(Math.abs(rail.width - viewport.width)).toBeLessThanOrEqual(1)
-    }
+test('SlowPlay keeps only its original hero at every former game route', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const destination = new URL('projects/arcade/', baseURL)
+  for (const hash of ['', '#/island-drift', '#/rock-paper-scissors']) {
+    await page.goto(destination.href + hash)
+    const hero = page.locator('main.slowplay-hero-page > section.intro.slowplay-hero')
+    await expect(hero).toHaveCount(1)
+    await expect(page.locator('main > section')).toHaveCount(1)
+    await expect(hero.getByRole('heading', { level: 1 })).toHaveText(/A little play\.\s*A little escape\./)
+    await expect(page.locator('header, footer, nav, aside, dialog, .featured, .library-section, .closing-note, .game-grid, .game-card, .about-dialog')).toHaveCount(0)
+    await expect(page.locator('main button')).toHaveCount(2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   }
+  const hero = page.locator('.slowplay-hero')
+  await hero.getByRole('button', { name: 'Pause atmosphere', exact: true }).click()
+  await expect(hero).toHaveAttribute('data-paused', 'true')
+  await hero.getByRole('button', { name: 'Play atmosphere', exact: true }).click()
+  await expect(hero).toHaveAttribute('data-paused', 'false')
+  await hero.getByRole('button', { name: 'Replay atmosphere', exact: true }).click()
+  await expect(hero).toHaveAttribute('data-paused', 'false')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(destination.href)
+  await expect(page.locator('main > section')).toHaveCount(1)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.slowplay-hero')).toHaveAttribute('data-paused', 'true')
 })
 
 for (const project of [
   { slug: 'aki', heading: /Let the world.*fall quiet/ },
-  { slug: 'raah', heading: /Rooted here.*Made for everywhere/ },
   { slug: 'grotto', heading: /Sink into.*deep.*focus/ },
   { slug: 'skardu', heading: /Some places.*stay with you/ },
   { slug: 'arcade', heading: /A little play/ },
   { slug: 'kharpocho' },
+  { slug: 'raah', heading: /Rooted here\.\s*Made for everywhere\./ },
+  { slug: 'mehr', heading: /Spring Summer 2027/ },
 ]) {
   test(`${project.slug} has a direct gallery destination, loads real assets and returns to Framefolio`, async ({ page, baseURL }) => {
     if (project.slug === 'kharpocho') await page.setViewportSize({ width: 640, height: 480 })
-    await page.goto('./')
-    await expectFramefolioHome(page)
+    if (['raah', 'mehr'].includes(project.slug)) await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('./templates.html')
     const destination = new URL(`projects/${project.slug}/`, baseURL).href
-    const link = page.locator(`#project-grid a[href="projects/${project.slug}/"]`)
+    const link = previewFor(page, project.slug)
     await expect(link).toHaveCount(1)
-    const actualURL = new URL(await link.getAttribute('href'), page.url()).href
+    const actualURL = new URL(await link.getAttribute('data-live-preview'), page.url()).href
     expect(actualURL).toBe(destination)
+    if (['raah', 'mehr'].includes(project.slug)) {
+      await link.scrollIntoViewIfNeeded()
+      await link.locator('.lp-play').click()
+      const iframe = link.locator('iframe')
+      await expect(iframe).toHaveCount(1)
+      const scene = iframe.contentFrame()
+      await expect(scene.getByRole('heading', { level: 1 })).toHaveText(project.heading)
+      const geometry = await iframe.evaluate(element => ({
+        width: element.contentWindow.innerWidth,
+        height: element.contentWindow.innerHeight,
+        frameWidth: element.getBoundingClientRect().width,
+        frameHeight: element.getBoundingClientRect().height,
+        stageWidth: element.parentElement.getBoundingClientRect().width,
+        stageHeight: element.parentElement.getBoundingClientRect().height,
+      }))
+      expect(geometry.width).toBe(1440)
+      expect(geometry.height).toBe(900)
+      expect(Math.abs(geometry.frameWidth - geometry.stageWidth)).toBeLessThanOrEqual(1)
+      expect(Math.abs(geometry.frameHeight - geometry.stageHeight)).toBeLessThanOrEqual(1)
+      if (project.slug === 'raah') {
+        const originalGarment = await scene.locator('#itemName').innerText()
+        await scene.getByRole('button', { name: 'Next garment', exact: true }).click()
+        await expect(scene.locator('#itemName')).not.toHaveText(originalGarment)
+        await expect(scene.locator('#selectionStatus')).toContainText(await scene.locator('#itemName').innerText())
+      } else {
+        await expect(scene.locator('#wait')).toBeHidden({ timeout: 30_000 })
+        await scene.getByRole('button', { name: 'Next look', exact: true }).click()
+        await expect(scene.locator('#lookStatus')).toContainText('Look 2 of 6: Saba')
+      }
+      await expect(page.locator('.live-preview iframe')).toHaveCount(1)
+      await expect(scene.getByRole('link', { name: 'Back to Framefolio', exact: true })).toHaveCount(0)
+    }
     await page.goto(actualURL)
     await expect(page).toHaveURL(destination)
     if (project.heading) await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.heading)
@@ -251,54 +380,23 @@ for (const project of [
       await page.keyboard.press('Escape')
       await expect(page.getByRole('button', { name: 'Enter the scenery', exact: true })).toBeFocused()
     }
+    if (project.slug === 'raah') {
+      await expect(page.getByRole('main', { name: 'RAAH spatial fitting room' })).toBeAttached()
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    }
+    if (project.slug === 'mehr') {
+      await expect(page.getByRole('main', { name: 'MEHR summer runway' })).toBeVisible()
+      await expect(page.locator('#wait')).toBeHidden({ timeout: 30_000 })
+    }
+    if (['arcade', 'raah', 'mehr'].includes(project.slug)) {
+      await expect(page.getByRole('link', { name: 'Back to Framefolio', exact: true })).toHaveCount(0)
+      await page.goBack()
+      await expect(page).toHaveURL(new URL('templates.html', baseURL).href)
+      await expect(galleryCards(page)).toHaveCount(authoredSlugs.length)
+      return
+    }
     await page.getByRole('link', { name: 'Back to Framefolio', exact: true }).click()
     await expect(page).toHaveURL(baseURL)
     await expectFramefolioHome(page)
   })
 }
-
-test('RAAH is a visitable Templates entry with a single-screen interactive hero', async ({ page, baseURL }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./?category=templates#collection')
-  const card = galleryCards(page).filter({ has: page.getByRole('heading', { name: 'RAAH — Spatial Fitting Room', exact: true }) })
-  await expect(card).toHaveCount(1)
-  await expect(card.locator('.project-category')).toHaveText('Templates')
-  const destination = new URL('projects/raah/', baseURL).href
-  expect(new URL(await card.getByRole('link').getAttribute('href'), page.url()).href).toBe(destination)
-  const feature = page.locator('#templates #raah-template')
-  await feature.scrollIntoViewIfNeeded()
-  await expect(feature).toBeVisible()
-  await expect(feature.getByRole('link', { name: 'Open RAAH hero template in a new tab', exact: true })).toHaveAttribute('href', 'projects/raah/')
-  await page.goto(destination)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Rooted here.*Made for everywhere/)
-  await expect(page.getByRole('complementary', { name: 'Fitting room tools' })).toBeVisible()
-  await expect(page.getByRole('button', { name: /\b(bag|checkout)\b/i })).toHaveCount(0)
-  await expect(page.locator('dialog')).toHaveCount(0)
-  const tabs = page.getByRole('navigation', { name: 'Explore menswear categories' })
-  await tabs.getByRole('button', { name: 'Western', exact: true }).click()
-  await expect(page.locator('#itemName')).toHaveText('Dune Linen Shirt')
-  await page.getByRole('button', { name: 'Next look', exact: true }).click()
-  await expect(page.locator('#itemName')).toHaveText('Everyday Heavy Tee')
-  await expect(page.locator('#modelCurrent')).toHaveAttribute('src', 'assets/model-4.webp')
-  await tabs.getByRole('button', { name: 'Footwear', exact: true }).click()
-  await page.getByRole('button', { name: 'Size 44', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Size 44', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'Black', exact: true }).click()
-  await expect(page.locator('#colorLabel')).toHaveText('Colour · Black')
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
-    await page.setViewportSize(viewport)
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true)
-    const dock = await page.locator('.buy').boundingBox()
-    expect(dock.x).toBeGreaterThanOrEqual(0)
-    expect(dock.x + dock.width).toBeLessThanOrEqual(viewport.width + 1)
-    expect(dock.y + dock.height).toBeLessThanOrEqual(viewport.height + 1)
-    await expect(page.getByRole('button', { name: 'Next look', exact: true })).toBeVisible()
-    await expect(page.getByRole('group', { name: 'Garment colour', exact: true })).toBeVisible()
-  }
-  await page.getByRole('button', { name: 'How this preview works', exact: true }).click()
-  await expect(page.locator('#miniPopover')).toBeVisible()
-  await expect(page.locator('#miniPopover')).toContainText('related fixed outfits')
-  await page.keyboard.press('Escape')
-  await expect(page.locator('#miniPopover')).toBeHidden()
-  await decodedImages(page, '#modelCurrent')
-})
