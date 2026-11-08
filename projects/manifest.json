@@ -25,7 +25,8 @@
     {
       "slug": "arcade",
       "ref": "main (latest arcade before removal)",
-      "sha": "51f4173c5d1816cb0ca36c5d06b4823ca9b753e9"
+      "sha": "51f4173c5d1816cb0ca36c5d06b4823ca9b753e9",
+      "showHomeLink": false
     },
     {
       "slug": "kharpocho",

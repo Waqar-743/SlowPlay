@@ -18,7 +18,7 @@
     aki: { tags: 'landscape · canvas', text: 'Autumn light, drifting leaves, and a quiet moment.' },
     grotto: { tags: 'water · interactive', text: 'A secluded cave with flowing water and ambient sound.' },
     skardu: { tags: 'mountains · atmosphere', text: 'Rose-tinted peaks, layered scenery, and changing light.' },
-    arcade: { tags: 'games · interactive', text: 'Island Drift and Rock Paper Scissors, ready to play.' },
+    arcade: { tags: 'pixel · motion', text: 'Forest-green pixels and a living, animated backdrop.' },
     kharpocho: { tags: '3D · exploration', text: 'Orbit the fort, follow the ridge, or take a free flight.' },
     raah: { tags: 'menswear · fitting room', text: 'A floating garment arc, model transitions, and a glass sidebar.' },
     mehr: { tags: 'fashion · runway', text: 'Six receding looks with a synchronized product sidebar.' }

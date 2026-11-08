@@ -1,6 +1,8 @@
-# Slowplay arcade
+# SlowPlay hero
 
-A responsive React + Vite browser arcade. **Island Drift and Rock Paper Scissors are playable.** The catalogue includes the complete six-game roadmap; four games remain future releases. Each playable game loads its own module when opened. The original Rock Paper Scissors files remain archived beside its new implementation.
+The public template contains only the original animated pixel-forest hero and its Pause/Play and Replay atmosphere controls. Navigation, the catalogue, featured games, the footer, About dialog, and game routes are removed from the published interface. Existing game hashes also show the hero.
+
+The game documentation below is retained as source history. Its game pages are no longer available in the public template.
 
 ## Run locally
 

@@ -24,8 +24,6 @@ jobs:
             suite: aki
           - base: /
             suite: grotto
-          - base: /
-            suite: arcade
           - base: /SlowPlay/
             suite: routes
     env:

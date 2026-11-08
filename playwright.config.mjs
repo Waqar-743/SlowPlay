@@ -31,7 +31,6 @@ export default defineConfig({
     { name: 'framefolio', testDir: './tests', use: { baseURL: homeURL } },
     { name: 'aki', testDir: './projects/aki/tests', use: { baseURL: projectURL('aki') } },
     { name: 'grotto', testDir: './projects/grotto/tests', use: { baseURL: projectURL('grotto') } },
-    { name: 'arcade', testDir: './projects/arcade/tests/e2e', use: { baseURL: projectURL('arcade') } },
   ],
   webServer: process.env.QA_ORIGIN ? undefined : {
     command: 'node scripts/serve.mjs',

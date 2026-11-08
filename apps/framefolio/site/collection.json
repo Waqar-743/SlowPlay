@@ -52,15 +52,15 @@
     },
     {
       "slug": "arcade",
-      "title": "SlowPlay Arcade",
-      "category": "Websites",
-      "description": "Play Island Drift and a best-of-five Rock Paper Scissors match in the restored arcade.",
-      "thumbnail": "projects/arcade/art/island-day.webp",
-      "type": "website",
+      "title": "SlowPlay",
+      "category": "Hero Sections",
+      "description": "A forest-green pixel hero with an animated backdrop and atmosphere controls.",
+      "thumbnail": "assets/previews/arcade.webp",
+      "type": "hero",
       "tools": [
         "React",
-        "Three.js",
-        "Browser games"
+        "CSS",
+        "Animated pixel art"
       ],
       "featured": true,
       "concept": false,

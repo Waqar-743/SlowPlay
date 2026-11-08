@@ -13,4 +13,5 @@
 .pixel-fireflies i:nth-child(8){left:71%;top:66%;animation-delay:-.5s}
 @keyframes forest-spark{0%,100%{opacity:0;transform:translate(0,6px)}30%,70%{opacity:.85}95%{opacity:.2;transform:translate(8px,-16px)}}
 @media(max-width:767px){.pixel-forest{background-position:62% center}.pixel-backdrop::after{background:linear-gradient(90deg,#071d15ed,#09251aaa 62%,#0b291a42),linear-gradient(0deg,#0b2319dd,transparent 45%)}}
-@media(prefers-reduced-motion:reduce){.pixel-fireflies i{animation:none;opacity:.5}}
+.pixel-backdrop[data-paused=true] .pixel-fireflies i{animation-play-state:paused;opacity:.5}
+@media(prefers-reduced-motion:reduce){.pixel-backdrop:not([data-paused=false]) .pixel-fireflies i{animation:none;opacity:.5}}
