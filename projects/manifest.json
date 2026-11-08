@@ -4,18 +4,13 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Original Framefolio is the primary website. Its collection includes the working projects below."
+    "note": "Original Framefolio is the primary website. The gallery includes the seven authored projects below."
   },
   "projects": [
     {
       "slug": "aki",
       "ref": "main",
       "sha": "a4d659c57a63a5c200f28aec3e2ce5cc0a5e6d9a"
-    },
-    {
-      "slug": "mehr",
-      "showHomeLink": false,
-      "note": "Original Pakistani fashion runway hero with its product rail; no header or additional page sections."
     },
     {
       "slug": "grotto",
@@ -41,8 +36,16 @@
     {
       "slug": "raah",
       "ref": "main",
-      "sourceDirectory": "projects/raah/site",
-      "note": "Single-screen menswear hero template; original RAAH artwork and styled model previews."
+      "sha": "0a54bb3f676da37afbe5c2d92597a7badb069469",
+      "sourceDirectory": "projects/raah",
+      "showHomeLink": false
+    },
+    {
+      "slug": "mehr",
+      "ref": "main",
+      "sha": "0a54bb3f676da37afbe5c2d92597a7badb069469",
+      "sourceDirectory": "projects/mehr",
+      "showHomeLink": false
     }
   ],
   "incorporatedBranches": [

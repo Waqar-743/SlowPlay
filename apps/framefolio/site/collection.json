@@ -17,7 +17,11 @@
       ],
       "featured": true,
       "concept": false,
-      "destinationUrl": "projects/mehr/"
+      "destinationUrl": "projects/mehr/",
+      "searchTerms": [
+        "Mahr",
+        "MAhr"
+      ]
     },
     {
       "slug": "raah",

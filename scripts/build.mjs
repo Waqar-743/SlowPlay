@@ -30,7 +30,8 @@ for (const { slug, showHomeLink = true } of projects) {
   cpSync(projectOutput, output, { recursive: true })
   const htmlPath = path.join(output, 'index.html')
   const homeLink = `<a href="${base}" aria-label="Back to Framefolio" title="Back to Framefolio" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none">←</a>`
-  if (showHomeLink) writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace('</body>', `${homeLink}</body>`))
+  const embedCleanup = `<script>if(window.self!==window.top){document.querySelector('a[aria-label="Back to Framefolio"]')?.remove()}</script>`
+  writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace('</body>', `${showHomeLink ? homeLink : ''}${embedCleanup}</body>`))
 }
 // Preserve the former nested gallery URLs while making Framefolio the only homepage.
 const formerHome = path.join(siteOutput, 'projects/framefolio-original')

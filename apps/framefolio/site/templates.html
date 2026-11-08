@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+  <title>Templates that move — Framefolio</title>
+  <meta name="description" content="Seven original interactive templates. See each complete design, play with its animation, and try desktop or mobile without leaving the gallery.">
+  <meta property="og:title" content="Templates that move — Framefolio"><meta property="og:description" content="Complete designs. Real interactions. One little gallery."><meta property="og:type" content="website">
+  <link rel="icon" href="assets/pixel/dot.svg" type="image/svg+xml"><script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pixel-site.css"><link rel="stylesheet" href="live-previews.css"><link rel="stylesheet" href="templates.css">
+  <script src="projects.js" defer></script><script src="live-previews.js" defer></script><script src="templates.js" defer></script>
+</head>
+<body class="templates-page">
+  <a class="pixel-skip" href="#main">Skip to templates</a>
+  <header class="pixel-header">
+    <div class="pixel-wrap pixel-header-inner">
+      <a class="pixel-brand" href="./" aria-label="Framefolio home"><img src="assets/pixel/dot.svg" width="34" height="34" alt=""><span>framefolio<span class="logo-dot">.</span></span></a>
+      <nav class="pixel-nav" aria-label="Main navigation"><a href="./">Home</a><a href="templates.html" aria-current="page">Templates <span class="pixel-count">07</span></a></nav>
+      <div class="pixel-header-actions"><button class="theme-switch" data-theme-toggle type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM4 4h8v8H4z"/></svg></button><a class="pixel-button pixel-button-ink pixel-button-small" href="https://github.com/Waqar-743" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v1h2v2h1v7h-2v3h-2v-3H6v3H4v-3H2V4h1V2h2zm0 4v4h6V5H9v2H7V5z"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="pixel-wrap templates-main">
+    <div class="template-intro">
+      <p class="pixel-eyebrow">TEMPLATES / 07 ORIGINALS</p>
+      <h1 id="template-title"><span>Templates that</span><span>actually move.</span></h1>
+      <p class="template-lead">Living landscapes, expressive heroes, and places to get lost in. Every box shows the whole design. Play with the real thing, right here.</p>
+      <div class="template-controls">
+        <div class="template-mode" role="group" aria-label="Preview mode"><button type="button" data-preview-mode="live" aria-pressed="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v1h2v1h2v4H9v1H7v1H5v1H3z"/></svg>Live previews</button><button type="button" data-preview-mode="still" aria-pressed="false">Stills</button></div>
+        <label class="template-search" for="search"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h7v1h2v2h1v6h-2v1l4 4h-3l-3-3H3v-1H1V3h2zm1 2v1H3v5h1v1h5V9h1V4H9V3z"/></svg><input id="search" type="search" placeholder="Find a template…" autocomplete="off"><span class="sr-only">Search templates</span><kbd>/</kbd></label>
+        <label class="template-sort" for="sort"><span class="sr-only">Sort projects</span><select id="sort"><option value="curated">Handpicked</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label>
+      </div>
+      <div id="filters" class="template-filters" role="group" aria-label="Filter templates"></div>
+      <div class="template-results"><span id="result-count" role="status" aria-live="polite">07 templates</span><button id="reset-filters" type="button" hidden>Clear filters ↺</button><span class="template-fit-note"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M0 0h4v1H1v3H0zm8 0h4v4h-1V1H8zM0 8h1v3h3v1H0zm11 0h1v4H8v-1h3z"/></svg>THE WHOLE DESIGN. NO CROPPING.</span></div>
+    </div>
+    <div id="project-grid" class="template-gallery"></div>
+    <div id="empty-state" class="template-empty" hidden><h2>Nothing here. Yet.</h2><p>Try a different word, or bring back the whole collection.</p><button id="reset-search" type="button" class="pixel-button pixel-button-lime">Show all templates <span aria-hidden="true">↗</span></button></div>
+  </main>
+  <div id="toast" class="template-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
