@@ -400,3 +400,24 @@ for (const project of [
     await expectFramefolioHome(page)
   })
 }
+
+test('every template card includes a link button that opens the template in a new tab', async ({ page, context, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./templates.html')
+  for (const slug of authoredSlugs) {
+    const openLink = page.locator(`#project-grid [data-project-slug="${slug}"] a.template-open-link`)
+    await expect(openLink).toHaveCount(1)
+    await expect(openLink).toBeVisible()
+    await expect(openLink).toHaveAttribute('target', '_blank')
+    await expect(openLink).toHaveAttribute('rel', /noopener/)
+    expect(new URL(await openLink.getAttribute('href'), page.url()).href).toBe(new URL(`projects/${slug}/`, baseURL).href)
+  }
+  const [newTab] = await Promise.all([
+    context.waitForEvent('page'),
+    page.locator('#project-grid [data-project-slug="aki"] a.template-open-link').click(),
+  ])
+  await newTab.waitForLoadState('domcontentloaded')
+  await expect(newTab).toHaveURL(new URL('projects/aki/', baseURL).href)
+  await expect(newTab.getByRole('heading', { level: 1 })).toHaveText(/Let the world.*fall quiet/)
+  await newTab.close()
+})
