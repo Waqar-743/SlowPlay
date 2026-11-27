@@ -34,7 +34,7 @@ function FooterFlock() {
   const palette = theme === 'dark'
     ? {skyTop:'#191815', skyLow:'#4c3022', sun:'#92512e', ink:'#f0e4d2'}
     : {skyTop:'#e8dfcf', skyLow:'#d6b58d', sun:'#f4ddb4', ink:'#31271e'};
-  return <div className="w-full"><MurmurationWordmark word="Framefolio" birds={4800} preset={theme === 'dark' ? 'night' : 'paper'} palette={palette} height="clamp(300px, 34vw, 480px)" fontFamily={'"DM Sans", Arial, sans-serif'} flyFor={4.5} holdFor={4.2} paused={paused} /></div>;
+  return <div className="w-full"><MurmurationWordmark word="Fidgetry" birds={4800} preset={theme === 'dark' ? 'night' : 'paper'} palette={palette} height="clamp(300px, 34vw, 480px)" fontFamily={'"DM Sans", Arial, sans-serif'} flyFor={4.5} holdFor={4.2} paused={paused} /></div>;
 }
 
 const host = document.getElementById('murmuration-footer');

@@ -41,7 +41,7 @@ try {
     // Let authored introductory transitions finish. The projects remain unchanged.
     await page.waitForTimeout(slug === 'kharpocho' ? 1500 : 2500)
     // This navigation link belongs to the collection wrapper, not the design.
-    await page.locator('a[aria-label="Back to Framefolio"]').evaluateAll(links => links.forEach(link => link.remove()))
+    await page.locator('a[aria-label="Back to Fidgetry"]').evaluateAll(links => links.forEach(link => link.remove()))
     const screenshot = await page.screenshot({ type: 'png', fullPage: false, animations: 'disabled', timeout: 60_000 })
     await sharp(screenshot).webp({ quality: 88, effort: 6 }).toFile(path.join(output, `${slug}.webp`))
     console.log(`${slug}: ${1440}×${900}, ${errors.length} page errors${errors.length ? ` (${errors.join('; ')})` : ''}`)

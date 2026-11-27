@@ -45,4 +45,4 @@ writeFileSync(robotsPath, readFileSync(robotsPath, 'utf8').split('\n').filter(li
 const sitemapPath = path.join(output, 'sitemap.xml')
 writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/framefolio-atelier-1106\.waqaruwaqar778\.chatgpt\.site[^<]*<\/loc>\s*<\/url>/g, ''))
 
-console.log('Built the Framefolio homepage, interactive project collection, footer, and sample previews.')
+console.log('Built the Fidgetry homepage, interactive project collection, footer, and sample previews.')

@@ -10,7 +10,7 @@
     const theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themePreference = mode;
-    const color = theme === 'dark' ? '#100e16' : '#ffffff';
+    const color = theme === 'dark' ? '#100e16' : '#fbf9f4';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = color;
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {

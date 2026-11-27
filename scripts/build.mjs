@@ -29,15 +29,15 @@ for (const { slug, showHomeLink = true } of projects) {
   const output = path.join(root, 'dist/projects', slug)
   cpSync(projectOutput, output, { recursive: true })
   const htmlPath = path.join(output, 'index.html')
-  const homeLink = `<a href="${base}" aria-label="Back to Framefolio" title="Back to Framefolio" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none">←</a>`
-  const embedCleanup = `<script>if(window.self!==window.top){document.querySelector('a[aria-label="Back to Framefolio"]')?.remove()}</script>`
+  const homeLink = `<a href="${base}" aria-label="Back to Fidgetry" title="Back to Fidgetry" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none">←</a>`
+  const embedCleanup = `<script>if(window.self!==window.top){document.querySelector('a[aria-label="Back to Fidgetry"]')?.remove()}</script>`
   writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace('</body>', `${showHomeLink ? homeLink : ''}${embedCleanup}</body>`))
 }
 // Preserve the former nested gallery URLs while making Framefolio the only homepage.
 const formerHome = path.join(siteOutput, 'projects/framefolio-original')
 mkdirSync(formerHome, { recursive: true })
 for (const [file, destination] of [['index.html', base], ['project.html', `${base}project.html`]]) {
-  writeFileSync(path.join(formerHome, file), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Framefolio</title><meta http-equiv="refresh" content="0;url=${destination}"><script>location.replace(${JSON.stringify(destination)}+location.search+location.hash)</script><a href="${destination}">Open Framefolio</a></html>`)
+  writeFileSync(path.join(formerHome, file), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fidgetry</title><meta http-equiv="refresh" content="0;url=${destination}"><script>location.replace(${JSON.stringify(destination)}+location.search+location.hash)</script><a href="${destination}">Open Fidgetry</a></html>`)
 }
 writeFileSync(path.join(root, 'dist/.nojekyll'), '')
-console.log(`Built Framefolio and ${projects.length} projects for ${base}`)
+console.log(`Built Fidgetry and ${projects.length} projects for ${base}`)
