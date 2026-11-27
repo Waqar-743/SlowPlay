@@ -3,34 +3,37 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const glyphs = {
     F:['11111','10000','10000','11110','10000','10000','10000'],
-    R:['11110','10001','10001','11110','10100','10010','10001'],
-    A:['01110','10001','10001','11111','10001','10001','10001'],
-    M:['10001','11011','10101','10101','10001','10001','10001'],
+    I:['11111','00100','00100','00100','00100','00100','11111'],
+    D:['11110','10001','10001','10001','10001','10001','11110'],
+    G:['01111','10000','10000','10111','10001','10001','01111'],
     E:['11111','10000','10000','11110','10000','10000','11111'],
-    O:['01110','10001','10001','10001','10001','10001','01110'],
-    L:['10000','10000','10000','10000','10000','10000','11111'],
-    I:['11111','00100','00100','00100','00100','00100','11111']
+    T:['11111','00100','00100','00100','00100','00100','00100'],
+    R:['11110','10001','10001','11110','10100','10010','10001'],
+    Y:['10001','10001','01010','00100','00100','00100','00100']
   };
+  const WORD = 'FIDGETRY';
+  const VIEW_W = WORD.length * 84 - 14;
   const wordmark = document.querySelector('#pixel-wordmark');
+  wordmark.setAttribute('viewBox', `0 0 ${VIEW_W + 6} 112`);
   const cells = [];
   let shadowPath = '';
   let markup = '';
-  [...'FRAMEFOLIO'].forEach((letter, character) => glyphs[letter].forEach((row, y) => [...row].forEach((pixel, x) => {
+  [...WORD].forEach((letter, character) => glyphs[letter].forEach((row, y) => [...row].forEach((pixel, x) => {
     if (pixel !== '1') return;
     const left = (character * 6 + x) * 14;
     const top = y * 14 + 3;
     shadowPath += `M${left+4} ${top+5}h13v13h-13z`;
-    markup += `<rect class="pixel-cell" x="${left}" y="${top}" width="13" height="13" fill="currentColor"/>`;
+    markup += `<rect class="pixel-cell" style="--d:${character*70 + y*28 + x*12}ms" x="${left}" y="${top}" width="13" height="13" fill="currentColor"/>`;
     cells.push({x:left+6.5,y:top+6.5});
   })));
-  wordmark.innerHTML = `<title>Framefolio — made of tiny squares</title><path class="wordmark-shadow" d="${shadowPath}"/><g>${markup}</g>`;
+  wordmark.innerHTML = `<title>Fidgetry — made of tiny squares</title><path class="wordmark-shadow" d="${shadowPath}"/><g>${markup}</g>`;
   const rects = [...wordmark.querySelectorAll('.pixel-cell')];
   let wordmarkFrame;
   let latestPointer;
   wordmark.addEventListener('pointermove', event => {
     if (reducedMotion.matches || document.body.classList.contains('motion-paused')) return;
     const bounds = wordmark.getBoundingClientRect();
-    latestPointer = {x:(event.clientX-bounds.left)/bounds.width*832,y:(event.clientY-bounds.top)/bounds.height*112};
+    latestPointer = {x:(event.clientX-bounds.left)/bounds.width*(VIEW_W+6),y:(event.clientY-bounds.top)/bounds.height*112};
     if (wordmarkFrame) return;
     wordmarkFrame = requestAnimationFrame(() => {
       wordmarkFrame = null;
