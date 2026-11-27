@@ -29,8 +29,8 @@ async function decodedImages(page, selector = 'img') {
   expect(await page.locator(selector).evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true)
 }
 
-async function expectFramefolioHome(page) {
-  await expect(page).toHaveTitle(/Framefolio/i)
+async function expectFidgetryHome(page) {
+  await expect(page).toHaveTitle(/Fidgetry/i)
   await expect(page.locator('#hero-title')).toBeVisible()
   await expect(page.locator('#pixel-wordmark')).toBeVisible()
   await expect(page.locator('main iframe, main .project-card, main .live-preview')).toHaveCount(0)
@@ -68,9 +68,8 @@ function gifFrameCount(bytes) {
 test('the illustrated homepage and templates gallery keep their own content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
-  await expectFramefolioHome(page)
-  await expect(page.locator('main')).not.toContainText(/\bAKI\b|\bGrotto\b|\bSkardu\b|SlowPlay|Kharpocho|\bRAAH\b|\bMEHR\b|\bMahr\b/i)
-  await expect(page.locator('main a[href*="projects/"], main img[src*="previews/"]')).toHaveCount(0)
+  await expectFidgetryHome(page)
+  await expect(page.locator('#collection a.fx-card[href^="projects/"]')).toHaveCount(authoredSlugs.length)
   await decodedImages(page)
   const gif = page.locator('#hero-gif')
   await expect(gif).toHaveCount(1)
@@ -306,7 +305,7 @@ for (const project of [
   { slug: 'raah', heading: /Rooted here\.\s*Made for everywhere\./ },
   { slug: 'mehr', heading: /Spring Summer 2027/ },
 ]) {
-  test(`${project.slug} has a direct gallery destination, loads real assets and returns to Framefolio`, async ({ page, baseURL }) => {
+  test(`${project.slug} has a direct gallery destination, loads real assets and returns to Fidgetry`, async ({ page, baseURL }) => {
     if (project.slug === 'kharpocho') await page.setViewportSize({ width: 640, height: 480 })
     if (['raah', 'mehr'].includes(project.slug)) await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('./templates.html')
@@ -345,7 +344,7 @@ for (const project of [
         await expect(scene.locator('#lookStatus')).toContainText('Look 2 of 6: Saba')
       }
       await expect(page.locator('.live-preview iframe')).toHaveCount(1)
-      await expect(scene.getByRole('link', { name: 'Back to Framefolio', exact: true })).toHaveCount(0)
+      await expect(scene.getByRole('link', { name: 'Back to Fidgetry', exact: true })).toHaveCount(0)
     }
     await page.goto(actualURL)
     await expect(page).toHaveURL(destination)
@@ -389,15 +388,15 @@ for (const project of [
       await expect(page.locator('#wait')).toBeHidden({ timeout: 30_000 })
     }
     if (['arcade', 'raah', 'mehr'].includes(project.slug)) {
-      await expect(page.getByRole('link', { name: 'Back to Framefolio', exact: true })).toHaveCount(0)
+      await expect(page.getByRole('link', { name: 'Back to Fidgetry', exact: true })).toHaveCount(0)
       await page.goBack()
       await expect(page).toHaveURL(new URL('templates.html', baseURL).href)
       await expect(galleryCards(page)).toHaveCount(authoredSlugs.length)
       return
     }
-    await page.getByRole('link', { name: 'Back to Framefolio', exact: true }).click()
+    await page.getByRole('link', { name: 'Back to Fidgetry', exact: true }).click()
     await expect(page).toHaveURL(baseURL)
-    await expectFramefolioHome(page)
+    await expectFidgetryHome(page)
   })
 }
 
