@@ -118,6 +118,22 @@
         "Mahr",
         "MAhr"
       ]
+    },
+    {
+      "slug": "offcut",
+      "title": "Offcut",
+      "category": "Hero Sections",
+      "description": "A dark streetwear clothing-rail hero with ten CSS 3D edge-on garments, hover spreading, and a lifted detail view.",
+      "thumbnail": "assets/previews/offcut.webp",
+      "type": "hero",
+      "tools": [
+        "HTML",
+        "CSS 3D",
+        "Vanilla JavaScript"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/offcut/"
     }
   ]
 }
