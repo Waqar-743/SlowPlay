@@ -134,6 +134,22 @@
       "featured": true,
       "concept": false,
       "destinationUrl": "projects/offcut/"
+    },
+    {
+      "slug": "try-the-look",
+      "title": "Try the Look — Runway",
+      "category": "Templates",
+      "description": "An editorial runway showcase with synchronized shoppable look panels, zoomable hotspots, and a styling bag shortlist.",
+      "thumbnail": "assets/previews/try-the-look.webp",
+      "type": "template",
+      "tools": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/try-the-look/"
     }
   ]
 }

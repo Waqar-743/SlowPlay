@@ -22,7 +22,8 @@
     kharpocho: { tags: '3D · exploration', text: 'Orbit the fort, follow the ridge, or take a free flight.' },
     raah: { tags: 'menswear · fitting room', text: 'A floating garment arc, model transitions, and a glass sidebar.' },
     mehr: { tags: 'fashion · runway', text: 'Six receding looks with a synchronized product sidebar.' },
-    offcut: { tags: 'streetwear · 3D rail', text: 'Ten garments on a chrome rail that swing forward in CSS 3D.' }
+    offcut: { tags: 'streetwear · 3D rail', text: 'Ten garments on a chrome rail that swing forward in CSS 3D.' },
+    'try-the-look': { tags: 'runway · shoppable', text: 'Synchronized look panels, zoomable hotspots, and a styling bag.' }
   };
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
   let category = 'All work';
