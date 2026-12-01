@@ -348,12 +348,12 @@ for (const project of [
       } else if (project.slug === 'offcut') {
         await expect(scene.locator('#logo')).toHaveText('Offcut')
         await expect(scene.locator('.g')).toHaveCount(10)
-        await scene.locator('.g').first().click()
+        await scene.locator('.g').last().dispatchEvent('click')
         await expect(scene.locator('body')).toHaveClass(/open/)
+        await expect(scene.locator('#num')).toHaveText('10 / 10')
+        await scene.getByRole('button', { name: 'Next', exact: true }).dispatchEvent('click')
         await expect(scene.locator('#num')).toHaveText('01 / 10')
-        await scene.getByRole('button', { name: 'Next', exact: true }).click()
-        await expect(scene.locator('#num')).toHaveText('02 / 10')
-        await scene.getByRole('button', { name: 'Close', exact: true }).click()
+        await scene.getByRole('button', { name: 'Close', exact: true }).dispatchEvent('click')
         await expect(scene.locator('body')).not.toHaveClass(/open/)
       } else if (project.slug === 'try-the-look') {
         await expect(scene.getByRole('heading', { name: /Try the Look/ })).toBeVisible()
@@ -411,6 +411,13 @@ for (const project of [
     if (project.slug === 'offcut') {
       await expect(page.locator('#logo')).toHaveText('Offcut')
       await expect(page.locator('.g')).toHaveCount(10)
+      await page.locator('.g').last().click()
+      await expect(page.locator('body')).toHaveClass(/open/)
+      await expect(page.locator('#num')).toHaveText('10 / 10')
+      await page.getByRole('button', { name: 'Next', exact: true }).click()
+      await expect(page.locator('#num')).toHaveText('01 / 10')
+      await page.getByRole('button', { name: 'Close', exact: true }).click()
+      await expect(page.locator('body')).not.toHaveClass(/open/)
     }
     if (project.slug === 'try-the-look') {
       await expect(page.getByRole('heading', { name: /Try the Look/ })).toBeVisible()
