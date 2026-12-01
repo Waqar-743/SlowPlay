@@ -150,6 +150,22 @@
       "featured": true,
       "concept": false,
       "destinationUrl": "projects/try-the-look/"
+    },
+    {
+      "slug": "tarrow",
+      "title": "TARROW — Work ’26",
+      "category": "Templates",
+      "description": "A menswear canvas workwear lookbook with six depth-layered looks, synchronized piece panels, and bag interactions.",
+      "thumbnail": "assets/previews/tarrow.webp",
+      "type": "template",
+      "tools": [
+        "React",
+        "CSS",
+        "Interactive lookbook"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/tarrow/"
     }
   ]
 }
