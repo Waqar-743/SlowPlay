@@ -4,7 +4,7 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Original Framefolio is the primary website. The gallery includes the seven authored projects below."
+    "note": "Original Framefolio is the primary website. The gallery includes the eight authored projects below."
   },
   "projects": [
     {
@@ -46,6 +46,13 @@
       "ref": "main",
       "sha": "0a54bb3f676da37afbe5c2d92597a7badb069469",
       "sourceDirectory": "projects/mehr",
+      "showHomeLink": false
+    },
+    {
+      "slug": "offcut",
+      "ref": "main",
+      "sha": "0fb8608",
+      "sourceDirectory": "projects/offcut",
       "showHomeLink": false
     }
   ],
