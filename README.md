@@ -1,6 +1,6 @@
 # Framefolio
 
-Framefolio is the primary website at `/`. The illustrated pixel homepage has its own original SVG artwork, interactive Dot playground, and animated GIF. It does not embed or repeat collection projects. The separate template gallery at `/templates.html` contains the seven authored working projects, complete previews, and gallery controls. All projects remain available at their original standalone URLs. The former `/components.html` address redirects to templates with its filters and anchor preserved.
+Framefolio is the primary website at `/`. The illustrated pixel homepage has its own original SVG artwork, interactive Dot playground, and animated GIF. It does not embed or repeat collection projects. The separate template gallery at `/templates.html` contains the eight authored working projects, complete previews, and gallery controls. All projects remain available at their original standalone URLs. The former `/components.html` address redirects to templates with its filters and anchor preserved.
 
 | Experience | Source | URL |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Framefolio is the primary website at `/`. The illustrated pixel homepage has its
 | Kharpocho Explorer | `projects/kharpocho` | `/projects/kharpocho/` |
 | RAAH Spatial Fitting Room | `projects/raah` | `/projects/raah/` |
 | MEHR Runway | `projects/mehr` | `/projects/mehr/` |
+| Offcut | `projects/offcut` | `/projects/offcut/` |
 
 ## Run and verify
 
