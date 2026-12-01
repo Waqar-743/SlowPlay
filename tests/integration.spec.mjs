@@ -305,7 +305,7 @@ for (const project of [
   { slug: 'raah', heading: /Rooted here\.\s*Made for everywhere\./ },
   { slug: 'mehr', heading: /Spring Summer 2027/ },
   { slug: 'offcut' },
-  { slug: 'try-the-look', heading: /Try the Look/ },
+  { slug: 'try-the-look' },
   { slug: 'tarrow', heading: /Work ’26 Men/ },
 ]) {
   test(`${project.slug} has a direct gallery destination, loads real assets and returns to Fidgetry`, async ({ page, baseURL }) => {
@@ -356,6 +356,7 @@ for (const project of [
         await scene.getByRole('button', { name: 'Close', exact: true }).click()
         await expect(scene.locator('body')).not.toHaveClass(/open/)
       } else if (project.slug === 'try-the-look') {
+        await expect(scene.getByRole('heading', { name: /Try the Look/ })).toBeVisible()
         await expect(scene.locator('[data-rw-pieces]')).toBeVisible()
         await scene.getByRole('button', { name: 'Next look', exact: true }).click()
         await expect(scene.locator('[data-rw-pieces]')).toBeVisible()
@@ -412,6 +413,7 @@ for (const project of [
       await expect(page.locator('.g')).toHaveCount(10)
     }
     if (project.slug === 'try-the-look') {
+      await expect(page.getByRole('heading', { name: /Try the Look/ })).toBeVisible()
       await expect(page.locator('[data-rw-pieces]')).toBeVisible()
     }
     if (project.slug === 'tarrow') {
