@@ -4,7 +4,7 @@ const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
 const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
-const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'kharpocho', 'raah', 'mehr', 'offcut']
+const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -128,8 +128,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await expect(page.locator('#empty-state')).toBeVisible()
   await search.fill('')
   await visibleCategory(page, 'Templates').click()
-  await expect(cards).toHaveCount(3)
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'raah', 'mehr'])
+  await expect(cards).toHaveCount(5)
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'raah', 'mehr', 'try-the-look', 'tarrow'])
   await expect(visibleCategory(page, 'Templates')).toHaveAttribute('aria-pressed', 'true')
   await visibleCategory(page, 'Hero Sections').click()
   await expect(cards).toHaveCount(4)
@@ -137,13 +137,13 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await expect(page.locator('button[data-category="Websites"]')).toHaveCount(0)
   await expect(page).toHaveURL(/category=hero-sections/)
   await page.goBack()
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(5)
   await expect(previewFor(page, 'aki')).toHaveCount(1)
   await page.locator('#reset-filters').click()
   await expect(cards).toHaveCount(authoredSlugs.length)
   await page.locator('#sort').selectOption('az')
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'grotto', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade'])
-  await expect(page.locator('#result-count')).toContainText('8')
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'grotto', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade', 'tarrow', 'try-the-look'])
+  await expect(page.locator('#result-count')).toContainText('10')
   await page.reload()
   await expect(page.locator('#sort')).toHaveValue('az')
 })
@@ -305,17 +305,19 @@ for (const project of [
   { slug: 'raah', heading: /Rooted here\.\s*Made for everywhere\./ },
   { slug: 'mehr', heading: /Spring Summer 2027/ },
   { slug: 'offcut' },
+  { slug: 'try-the-look', heading: /Try the Look/ },
+  { slug: 'tarrow', heading: /Work ’26 Men/ },
 ]) {
   test(`${project.slug} has a direct gallery destination, loads real assets and returns to Fidgetry`, async ({ page, baseURL }) => {
     if (project.slug === 'kharpocho') await page.setViewportSize({ width: 640, height: 480 })
-    if (['raah', 'mehr', 'offcut'].includes(project.slug)) await page.emulateMedia({ reducedMotion: 'reduce' })
+    if (['raah', 'mehr', 'offcut', 'try-the-look', 'tarrow'].includes(project.slug)) await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('./templates.html')
     const destination = new URL(`projects/${project.slug}/`, baseURL).href
     const link = previewFor(page, project.slug)
     await expect(link).toHaveCount(1)
     const actualURL = new URL(await link.getAttribute('data-live-preview'), page.url()).href
     expect(actualURL).toBe(destination)
-    if (['raah', 'mehr', 'offcut'].includes(project.slug)) {
+    if (['raah', 'mehr', 'offcut', 'try-the-look', 'tarrow'].includes(project.slug)) {
       await link.scrollIntoViewIfNeeded()
       await link.locator('.lp-play').click()
       const iframe = link.locator('iframe')
@@ -343,7 +345,7 @@ for (const project of [
         await expect(scene.locator('#wait')).toBeHidden({ timeout: 30_000 })
         await scene.getByRole('button', { name: 'Next look', exact: true }).click()
         await expect(scene.locator('#lookStatus')).toContainText('Look 2 of 6: Saba')
-      } else {
+      } else if (project.slug === 'offcut') {
         await expect(scene.locator('#logo')).toHaveText('Offcut')
         await expect(scene.locator('.g')).toHaveCount(10)
         await scene.locator('.g').first().click()
@@ -353,6 +355,13 @@ for (const project of [
         await expect(scene.locator('#num')).toHaveText('02 / 10')
         await scene.getByRole('button', { name: 'Close', exact: true }).click()
         await expect(scene.locator('body')).not.toHaveClass(/open/)
+      } else if (project.slug === 'try-the-look') {
+        await expect(scene.locator('[data-rw-pieces]')).toBeVisible()
+        await scene.getByRole('button', { name: 'Next look', exact: true }).click()
+        await expect(scene.locator('[data-rw-pieces]')).toBeVisible()
+      } else {
+        await expect(scene.locator('.tarrow-wordmark')).toHaveText('TARROW')
+        await expect(scene.locator('.tarrow-look')).toHaveCount(6)
       }
       await expect(page.locator('.live-preview iframe')).toHaveCount(1)
       await expect(scene.getByRole('link', { name: 'Back to Fidgetry', exact: true })).toHaveCount(0)
@@ -402,7 +411,14 @@ for (const project of [
       await expect(page.locator('#logo')).toHaveText('Offcut')
       await expect(page.locator('.g')).toHaveCount(10)
     }
-    if (['arcade', 'raah', 'mehr', 'offcut'].includes(project.slug)) {
+    if (project.slug === 'try-the-look') {
+      await expect(page.locator('[data-rw-pieces]')).toBeVisible()
+    }
+    if (project.slug === 'tarrow') {
+      await expect(page.locator('.tarrow-wordmark')).toHaveText('TARROW')
+      await expect(page.locator('.tarrow-look')).toHaveCount(6)
+    }
+    if (['arcade', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow'].includes(project.slug)) {
       await expect(page.getByRole('link', { name: 'Back to Fidgetry', exact: true })).toHaveCount(0)
       await page.goBack()
       await expect(page).toHaveURL(new URL('templates.html', baseURL).href)
