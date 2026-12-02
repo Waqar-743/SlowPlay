@@ -1,6 +1,6 @@
 # Framefolio
 
-Framefolio is the primary website at `/`. The illustrated pixel homepage has its own original SVG artwork, interactive Dot playground, and animated GIF. It does not embed or repeat collection projects. The separate template gallery at `/templates.html` contains the ten authored working projects, complete previews, and gallery controls. All projects remain available at their original standalone URLs. The former `/components.html` address redirects to templates with its filters and anchor preserved.
+Framefolio is the primary website at `/`. The illustrated pixel homepage has its own original SVG artwork, interactive Dot playground, and animated GIF. It does not embed or repeat collection projects. The separate template gallery at `/templates.html` contains the eleven authored working projects, complete previews, and gallery controls. All projects remain available at their original standalone URLs. The former `/components.html` address redirects to templates with its filters and anchor preserved.
 
 | Experience | Source | URL |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Framefolio is the primary website at `/`. The illustrated pixel homepage has its
 | Offcut | `projects/offcut` | `/projects/offcut/` |
 | Try the Look — Runway | `projects/try-the-look` | `/projects/try-the-look/` |
 | TARROW — Work ’26 | `projects/tarrow` | `/projects/tarrow/` |
+| Butterly — 3D Cookie Tin | `projects/butterly` | `/projects/butterly/` |
 
 ## Run and verify
 
