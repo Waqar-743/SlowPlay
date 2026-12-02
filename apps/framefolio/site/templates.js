@@ -24,7 +24,8 @@
     mehr: { tags: 'fashion · runway', text: 'Six receding looks with a synchronized product sidebar.' },
     offcut: { tags: 'streetwear · 3D rail', text: 'Ten garments on a chrome rail that swing forward in CSS 3D.' },
     'try-the-look': { tags: 'runway · shoppable', text: 'Synchronized look panels, zoomable hotspots, and a styling bag.' },
-    tarrow: { tags: 'workwear · lookbook', text: 'Six canvas workwear looks with depth transitions and piece panels.' }
+    tarrow: { tags: 'workwear · lookbook', text: 'Six canvas workwear looks with depth transitions and piece panels.' },
+    butterly: { tags: '3D · product tin', text: 'A spinning 3D butter-cookie tin with live customization and turntable controls.' }
   };
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
   let category = 'All work';

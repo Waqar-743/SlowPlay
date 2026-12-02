@@ -166,6 +166,22 @@
       "featured": true,
       "concept": false,
       "destinationUrl": "projects/tarrow/"
+    },
+    {
+      "slug": "butterly",
+      "title": "Butterly — 3D Cookie Tin",
+      "category": "3D Experiences",
+      "description": "An interactive 3D spinning butter-cookie tin showcase with live tin customization, turntable controls, and express ordering.",
+      "thumbnail": "assets/previews/butterly.webp",
+      "type": "experience",
+      "tools": [
+        "Three.js",
+        "React",
+        "3D product showcase"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/butterly/"
     }
   ]
 }
