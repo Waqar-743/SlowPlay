@@ -4,7 +4,7 @@ const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
 const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
-const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow']
+const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -142,8 +142,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await page.locator('#reset-filters').click()
   await expect(cards).toHaveCount(authoredSlugs.length)
   await page.locator('#sort').selectOption('az')
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'grotto', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade', 'tarrow', 'try-the-look'])
-  await expect(page.locator('#result-count')).toContainText('10')
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'butterly', 'grotto', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade', 'tarrow', 'try-the-look'])
+  await expect(page.locator('#result-count')).toContainText('11')
   await page.reload()
   await expect(page.locator('#sort')).toHaveValue('az')
 })
@@ -307,6 +307,7 @@ for (const project of [
   { slug: 'offcut' },
   { slug: 'try-the-look' },
   { slug: 'tarrow', heading: /Work ’26 Men/ },
+  { slug: 'butterly', heading: /Not just\s*butter cookies/i },
 ]) {
   test(`${project.slug} has a direct gallery destination, loads real assets and returns to Fidgetry`, async ({ page, baseURL }) => {
     if (project.slug === 'kharpocho') await page.setViewportSize({ width: 640, height: 480 })
@@ -427,7 +428,12 @@ for (const project of [
       await expect(page.locator('.tarrow-wordmark')).toHaveText('TARROW')
       await expect(page.locator('.tarrow-look')).toHaveCount(6)
     }
-    if (['arcade', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow'].includes(project.slug)) {
+    if (project.slug === 'butterly') {
+      await expect(page.locator('canvas').first()).toBeVisible()
+      await page.getByRole('button', { name: '500g', exact: true }).click()
+      await expect(page.getByRole('button', { name: '500g', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    }
+    if (['arcade', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly'].includes(project.slug)) {
       await expect(page.getByRole('link', { name: 'Back to Fidgetry', exact: true })).toHaveCount(0)
       await page.goBack()
       await expect(page).toHaveURL(new URL('templates.html', baseURL).href)
