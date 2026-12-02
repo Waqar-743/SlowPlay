@@ -4,7 +4,7 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Original Framefolio is the primary website. The gallery includes the ten authored projects below."
+    "note": "Original Framefolio is the primary website. The gallery includes the eleven authored projects below."
   },
   "projects": [
     {
@@ -67,6 +67,13 @@
       "ref": "main",
       "sha": "769521e",
       "sourceDirectory": "projects/tarrow",
+      "showHomeLink": false
+    },
+    {
+      "slug": "butterly",
+      "ref": "main",
+      "sha": "261b655",
+      "sourceDirectory": "projects/butterly",
       "showHomeLink": false
     }
   ],
