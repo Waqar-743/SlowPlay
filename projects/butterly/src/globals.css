@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Sour Gummy", system-ui, sans-serif;
+  --font-wordmark: "Kaushan Script", cursive;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+:root {
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+
+@media (max-width: 819px), (max-aspect-ratio: 4/5) {
+  :root {
+    --u: min(calc(100vw / 390), calc(100vh / 844));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0b2e8a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
