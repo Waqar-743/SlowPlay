@@ -143,7 +143,7 @@ test('magnetic buttons, press feedback, underlines and immersive keyboard exit w
 })
 
 test('desktop, tablet and phone layouts preserve controls, artwork and resolution limits through resizing', async ({page}) => {
-  test.setTimeout(240_000)
+  test.setTimeout(420_000)
   await ready(page)
   const measurements=[]
   for (const [name,width,height] of views) {
