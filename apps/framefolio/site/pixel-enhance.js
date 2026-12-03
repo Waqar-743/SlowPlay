@@ -1,9 +1,9 @@
-/* Fidgetry — scroll + interaction enhancements for the home page. */
+/* Fidgetry — scroll + interaction details for the home page. */
 (() => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  const palette = ['#c4f042', '#ff5c9d', '#5cc8ff', '#ffd447', '#b8a4ff', '#ff7a55'];
+  const palette = ['#c8f147', '#ff5c9d', '#5cc8ff', '#ffd447', '#b8a4ff', '#ff7a55'];
   const paused = () => document.body.classList.contains('motion-paused');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,74 +16,68 @@
     if (!entry.isIntersecting) return;
     entry.target.classList.add('is-in');
     revealer.unobserve(entry.target);
-  }), { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   $$('[data-reveal]').forEach(el => revealer.observe(el));
 
-  /* Big footer wordmark waves in when visible */
+  /* Footer wordmark waves in when visible */
   const bigmark = $('.fx-bigmark');
   if (bigmark) {
     [...bigmark.children].forEach((s, i) => s.style.setProperty('--i', i));
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { bigmark.classList.add('wave'); o.disconnect(); } }), { threshold: 0.4 }).observe(bigmark);
   }
 
-  /* Scroll-linked effects */
+  /* Scroll progress + ticker skew */
   const progress = $('.fx-progress');
   const tickers = $('.fx-tickers');
-  const floats = $$('[data-parallax]');
-  const collection = $('.fx-collection');
-  const sticky = collection && $('.fx-collection-sticky', collection);
-  const track = collection && $('.fx-track', collection);
-  const hint = collection && $('.fx-scrollhint', collection);
-  const wide = matchMedia('(min-width: 801px)');
   let lastY = scrollY, skew = 0, ticking = false;
-
-  function sizeCollection() {
-    if (!collection) return;
-    if (!wide.matches || reduced) { collection.style.height = ''; track.style.transform = ''; return; }
-    const distance = Math.max(0, track.scrollWidth - innerWidth);
-    collection.style.height = `${distance + innerHeight}px`;
-  }
-
   function frame() {
     ticking = false;
     const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     if (progress) progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-
-    if (!reduced && !paused()) {
-      const velocity = y - lastY;
-      skew += (Math.max(-12, Math.min(12, velocity * 0.35)) - skew) * 0.25;
-      if (tickers) tickers.style.setProperty('--skew', `${skew.toFixed(2)}deg`);
-      floats.forEach(el => {
-        const speed = parseFloat(el.dataset.parallax) || 0.2;
-        el.style.transform = `translate3d(0, ${(-y * speed).toFixed(1)}px, 0) rotate(${(y * speed * 0.3).toFixed(1)}deg)`;
-      });
+    if (!reduced && !paused() && tickers) {
+      skew += (Math.max(-10, Math.min(10, (y - lastY) * 0.3)) - skew) * 0.25;
+      tickers.style.setProperty('--skew', `${skew.toFixed(2)}deg`);
     }
     lastY = y;
-
-    if (collection && wide.matches && !reduced) {
-      const rect = collection.getBoundingClientRect();
-      const total = collection.offsetHeight - innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      const distance = Math.max(0, track.scrollWidth - innerWidth);
-      track.style.transform = `translate3d(${(-p * distance).toFixed(1)}px, 0, 0)`;
-      if (hint) hint.style.setProperty('--hp', p.toFixed(3));
-    }
     if (Math.abs(skew) > 0.05) request();
   }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', () => { sizeCollection(); request(); });
-  addEventListener('load', () => { sizeCollection(); request(); });
-  sizeCollection(); request();
+  addEventListener('resize', request);
+  request();
+
+  /* Collection filter */
+  const filters = $$('[data-collection-filter]');
+  const cards = $$('.fx-card[data-kind]');
+  filters.forEach(button => button.addEventListener('click', () => {
+    const kind = button.dataset.collectionFilter;
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    cards.forEach(card => card.classList.toggle('is-hidden', kind !== 'all' && card.dataset.kind !== kind));
+  }));
+
+  /* Dot: stat bars + say hi */
+  $$('.dot-stats b').forEach(bar => [...bar.children].forEach((cell, i) => cell.style.setProperty('--n', i)));
+  const wave = $('[data-dot-wave]');
+  const bubble = $('[data-dot-bubble]');
+  const habitat = wave && wave.closest('.gif-habitat');
+  const lines = ['Hello, human.', 'Oh! A visitor.', 'Boop.', 'Wanna see a jump?', 'I am mostly corners.', 'Try the playground!', 'Hi again :)'];
+  let line = 0;
+  wave?.addEventListener('click', () => {
+    line = (line + 1) % lines.length;
+    bubble.textContent = lines[line];
+    bubble.classList.remove('is-new');
+    habitat.classList.remove('is-waving');
+    void bubble.offsetWidth;
+    bubble.classList.add('is-new');
+    if (!reduced) habitat.classList.add('is-waving');
+  });
 
   /* Magnetic buttons */
   if (fine && !reduced) $$('[data-magnetic]').forEach(btn => {
     btn.addEventListener('pointermove', e => {
       const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - r.left - r.width / 2) * 0.25;
-      const dy = (e.clientY - r.top - r.height / 2) * 0.35;
-      btn.style.transform = `translate(${dx}px, ${dy - 2}px)`;
+      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3 - 2}px)`;
     });
     btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
   });
@@ -92,9 +86,9 @@
   if (fine && !reduced) $$('[data-tilt]').forEach(el => {
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
-      const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
-      const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
-      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
@@ -106,15 +100,15 @@
     addEventListener('pointermove', e => {
       if (paused() || e.pointerType !== 'mouse') return;
       const now = performance.now();
-      if (now - last < 28 || trail.childElementCount > 40) return;
+      if (now - last < 40 || trail.childElementCount > 24) return;
       last = now;
       const px = document.createElement('i');
       px.style.left = `${e.clientX}px`;
       px.style.top = `${e.clientY}px`;
       px.style.background = palette[n++ % palette.length];
-      px.style.setProperty('--dx', `${(Math.random() - 0.5) * 30}px`);
+      px.style.setProperty('--dx', `${(Math.random() - 0.5) * 26}px`);
       trail.append(px);
-      setTimeout(() => px.remove(), 800);
+      setTimeout(() => px.remove(), 700);
     }, { passive: true });
   }
 

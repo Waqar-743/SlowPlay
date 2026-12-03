@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbf9f4">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f5ef">
   <title>Fidgetry — Websites you can fidget with.</title>
   <meta name="description" content="Fidgetry is a playful home for interactive web design. Meet Dot, poke the pixels, then explore a collection of complete live templates.">
   <meta property="og:title" content="Fidgetry — Websites you can fidget with."><meta property="og:description" content="Small pixels. Big personality. Original web experiments by Waqar."><meta property="og:type" content="website">
@@ -15,60 +15,145 @@
   <div class="fx-progress" aria-hidden="true"></div>
   <div class="fx-trail" aria-hidden="true"></div>
   <a class="pixel-skip" href="#main">Skip to content</a>
+
   <header class="pixel-header"><div class="pixel-header-inner pixel-wrap">
-    <a class="pixel-brand" href="./" aria-label="Fidgetry home"><img src="assets/pixel/fidgetry-mark.svg" alt="" width="36" height="36"><span>fidgetry<span class="logo-caret" aria-hidden="true"></span></span></a>
-    <a class="nav-note" href="#meet-dot"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#spark"/></svg> Meet your new cursor buddy</a>
-    <nav class="pixel-nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="#collection">Collection</a><a href="templates.html">Templates <span class="pixel-count">11</span></a><a href="#playground">Playground</a></nav>
-    <div class="pixel-header-actions"><button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg></button><a class="pixel-button pixel-button-ink pixel-button-small" href="https://github.com/Waqar-743" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#github"/></svg> GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
+    <a class="pixel-brand" href="./" aria-label="Fidgetry home"><img src="assets/pixel/fidgetry-mark.svg" alt="" width="34" height="34"><span>fidgetry<span class="logo-caret" aria-hidden="true"></span></span></a>
+    <nav class="pixel-nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="#collection">Collection</a><a href="templates.html">Templates <span class="pixel-count">11</span></a><a href="#playground">Playground</a><a href="#meet-dot">Dot</a></nav>
+    <div class="pixel-header-actions"><button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="icon-moon" aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="assets/pixel/icons.svg#sun"/></svg></button><a class="pixel-button pixel-button-ink pixel-button-small" href="https://github.com/Waqar-743" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#github"/></svg> GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
   </div></header>
+
   <main id="main">
+    <!-- ============ HERO ============ -->
     <section class="pixel-hero" aria-labelledby="hero-title">
-      <div class="fx-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-      <i class="fx-float sq f1" data-parallax=".18" aria-hidden="true"></i><i class="fx-float sq f2" data-parallax=".32" aria-hidden="true"></i><i class="fx-float sq f3" data-parallax=".12" aria-hidden="true"></i><i class="fx-float sq f4" data-parallax=".26" aria-hidden="true"></i><i class="fx-float sq f5" data-parallax=".4" aria-hidden="true"></i>
-      <div class="pixel-wrap">
-      <div class="hero-ribbon-row"><span class="hero-ribbon"><span class="ribbon-star" aria-hidden="true">✦</span> MADE OF CURIOSITY &amp; TINY SQUARES</span><span class="tiny-orbit" aria-hidden="true"><img src="assets/pixel/planet.svg" width="55" height="55" alt=""></span></div>
-      <div class="pixel-wordmark-wrap"><svg id="pixel-wordmark" role="img" aria-label="Fidgetry" viewBox="0 0 678 112"><text x="0" y="91" font-family="Silkscreen,monospace" font-size="104" fill="currentColor">fidgetry</text></svg><img class="wordmark-cursor" src="assets/pixel/cursor.svg" width="46" height="55" alt="" aria-hidden="true"></div>
-      <div class="pixel-hero-grid">
-        <div class="pixel-hero-copy"><span class="pixel-eyebrow"><i class="square-status"></i> WEBSITES YOU CAN FIDGET WITH</span><h1 id="hero-title"><span class="fx-split"><span style="--i:0">Websites with a</span></span><br><span class="fx-split"><span style="--i:1">little more <em>life.</em></span></span></h1><p>Some ideas deserve to move. A place for colourful interfaces, small interactions, and web experiments with a personality of their own.</p><div class="pixel-hero-actions"><a class="pixel-button pixel-button-lime" href="templates.html" data-magnetic><svg aria-hidden="true"><use href="assets/pixel/icons.svg#grid"/></svg> Browse the templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a><a class="pixel-button pixel-button-ghost" href="#playground">Play with the pixels ↓</a></div><p class="pixel-hint"><kbd>drag</kbd> the little robot. <kbd>click</kbd> for a little chaos. <br>It’s okay. These pixels are here to be played with.</p></div>
-        <div class="hero-art-block" data-reveal="right"><div class="home-playground pixel-window" id="playground"><div class="pixel-window-bar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>fidgetry.playground</span><span class="window-live"><i></i> LIVE</span></div><div id="motion-stage" class="motion-stage" data-mode="daylight" data-paused="false"><img class="hero-world" src="assets/pixel/hero-world.svg" width="900" height="600" alt="An original pixel world: a floating browser, tiny platforms, a planet, and colourful little characters"><div class="scene-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="scene-mascot" type="button" data-mascot aria-label="Make Dot jump; drag to move"><img src="assets/pixel/dot.svg" width="92" height="92" alt="Dot, the lime pixel robot"></button><span class="stage-prompt pixel-eyebrow">SMALL WORLD. BIG CLICK ENERGY.</span><span class="stage-coordinate" aria-hidden="true">X <b data-coordinate-x>128</b> / Y <b data-coordinate-y>064</b></span></div><div class="scene-controls"><div class="scene-mode" role="group" aria-label="Playground lighting"><button type="button" data-scene-mode="daylight" aria-pressed="true"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#sun"/></svg> Day</button><button type="button" data-scene-mode="dusk" aria-pressed="false"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg> Night</button></div><button type="button" class="scene-pause" data-motion-toggle aria-pressed="false" aria-label="Pause playground animation"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#pause"/></svg><span>Pause</span></button><button type="button" class="scene-burst" data-burst><svg aria-hidden="true"><use href="assets/pixel/icons.svg#spark"/></svg> A little chaos</button></div></div><div class="handwritten-note">yep, you can touch it. <span aria-hidden="true">↖</span></div></div>
-      </div>
-    </div></section>
-
-    <div class="fx-tickers" aria-hidden="true">
-      <div class="pixel-ticker"><div><span>BUILT TO MOVE</span><b>✦</b><span>A LITTLE UNEXPECTED</span><b>✦</b><span>MADE BY WAQAR</span><b>✦</b><span>CURSOR FRIENDLY</span><b>✦</b><span>SMALL PIXELS. BIG IDEAS.</span><b>✦</b><span>BUILT TO MOVE</span><b>✦</b><span>A LITTLE UNEXPECTED</span><b>✦</b><span>MADE BY WAQAR</span><b>✦</b><span>CURSOR FRIENDLY</span><b>✦</b><span>SMALL PIXELS. BIG IDEAS.</span><b>✦</b></div></div>
-      <div class="pixel-ticker alt"><div><span>POKE IT</span><b>■</b><span>DRAG IT</span><b>■</b><span>BREAK IT A LITTLE</span><b>■</b><span>FIDGET FREELY</span><b>■</b><span>STAY CURIOUS</span><b>■</b><span>POKE IT</span><b>■</b><span>DRAG IT</span><b>■</b><span>BREAK IT A LITTLE</span><b>■</b><span>FIDGET FREELY</span><b>■</b><span>STAY CURIOUS</span><b>■</b></div></div>
-    </div>
-
-    <section id="meet-dot" class="meet-dot-section pixel-wrap" aria-labelledby="dot-title"><div class="dot-intro" data-reveal="left"><span class="pixel-eyebrow">THE RESIDENT PIXEL / NO. 001</span><h2 id="dot-title">Meet Dot.<br>A small square<br>with <em>big plans.</em></h2><p>Part cursor companion, part tiny troublemaker. Dot was drawn for this little corner of the web. Poke, drag, or leave a moment to watch it do its thing.</p><a class="pixel-text-link" href="#playground">Go give Dot a nudge <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a></div><div class="dot-passport" data-reveal="right"><div class="passport-heading"><span class="pixel-eyebrow">OFFICIAL PIXEL PERSONNEL</span><span class="pixel-stamp">100%<br>CURIOUS</span></div><div class="gif-habitat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pixel/dot-still.svg"><img id="hero-gif" src="assets/pixel/dot-hop.gif" data-animation-src="assets/pixel/dot-hop.gif" width="320" height="240" alt="Dot blinks, squishes, and hops in a looping pixel animation" loading="lazy"></picture><span class="passport-grid-label">LIKES TO JUMP. LOVES TO SAY HELLO.</span></div><div class="passport-detail"><h3>DOT<span>HELLO, HUMAN.</span></h3><dl><div><dt>LIKES</dt><dd>Curious cursors</dd></div><div><dt>ROLE</dt><dd>A little extra life</dd></div><div><dt>MOOD</dt><dd><i class="square-status"></i> Ready to play</dd></div></dl></div></div></section>
-
-    <section id="collection" class="fx-collection" aria-labelledby="collection-title">
-      <div class="fx-collection-sticky">
-        <div class="pixel-wrap fx-head"><div><span class="pixel-eyebrow">THE COLLECTION / 11 LIVE PIECES</span><h2 id="collection-title">Eleven tiny worlds,<br><em>all of them pokeable.</em></h2></div><p>Keep scrolling to drift through the collection. Every card opens the real, working thing.</p></div>
-        <div class="fx-track">
-          <a class="fx-card" href="projects/aki/"><div class="fx-card-media"><img src="assets/previews/aki.webp" alt="AKI — living autumn landscape" loading="lazy"></div><div class="fx-card-body"><div><h3>AKI</h3><p>Living autumn landscape · Template</p></div><span class="fx-card-num">01</span></div></a>
-          <a class="fx-card" href="projects/grotto/"><div class="fx-card-media"><img src="assets/previews/grotto.webp" alt="Grotto — flowing water hero" loading="lazy"></div><div class="fx-card-body"><div><h3>Grotto</h3><p>Water &amp; ambient sound · Hero</p></div><span class="fx-card-num">02</span></div></a>
-          <a class="fx-card" href="projects/skardu/"><div class="fx-card-media"><img src="assets/previews/skardu.webp" alt="Skardu — rose-tinted mountains" loading="lazy"></div><div class="fx-card-body"><div><h3>Skardu</h3><p>Rose-tinted ranges · Hero</p></div><span class="fx-card-num">03</span></div></a>
-          <a class="fx-card" href="projects/arcade/"><div class="fx-card-media"><img src="assets/previews/arcade.webp" alt="SlowPlay — forest-green pixel hero" loading="lazy"></div><div class="fx-card-body"><div><h3>SlowPlay</h3><p>Forest-green pixels · Hero</p></div><span class="fx-card-num">04</span></div></a>
-          <a class="fx-card" href="projects/kharpocho/"><div class="fx-card-media"><img src="assets/previews/kharpocho.webp" alt="Kharpocho Explorer — 3D fort" loading="lazy"></div><div class="fx-card-body"><div><h3>Kharpocho</h3><p>3D fort &amp; free flight · Experience</p></div><span class="fx-card-num">05</span></div></a>
-          <a class="fx-card" href="projects/raah/"><div class="fx-card-media"><img src="assets/previews/raah.webp" alt="RAAH — spatial fitting room" loading="lazy"></div><div class="fx-card-body"><div><h3>RAAH</h3><p>Spatial fitting room · Template</p></div><span class="fx-card-num">06</span></div></a>
-          <a class="fx-card" href="projects/mehr/"><div class="fx-card-media"><img src="assets/previews/mehr.webp" alt="MEHR — fashion runway" loading="lazy"></div><div class="fx-card-body"><div><h3>MEHR</h3><p>Runway &amp; shoppable sidebar · Template</p></div><span class="fx-card-num">07</span></div></a>
-          <a class="fx-card" href="projects/offcut/"><div class="fx-card-media"><img src="assets/previews/offcut.webp" alt="Offcut — streetwear clothing-rail hero" loading="lazy"></div><div class="fx-card-body"><div><h3>Offcut</h3><p>3D clothing rail · Hero</p></div><span class="fx-card-num">08</span></div></a>
-          <a class="fx-card" href="projects/try-the-look/"><div class="fx-card-media"><img src="assets/previews/try-the-look.webp" alt="Try the Look — editorial runway" loading="lazy"></div><div class="fx-card-body"><div><h3>Try the Look</h3><p>Editorial runway · Template</p></div><span class="fx-card-num">09</span></div></a>
-          <a class="fx-card" href="projects/tarrow/"><div class="fx-card-media"><img src="assets/previews/tarrow.webp" alt="TARROW — Work '26 menswear lookbook" loading="lazy"></div><div class="fx-card-body"><div><h3>TARROW</h3><p>Workwear lookbook · Template</p></div><span class="fx-card-num">10</span></div></a>
-          <a class="fx-card" href="projects/butterly/"><div class="fx-card-media"><img src="assets/previews/butterly.webp" alt="Butterly — 3D butter cookie tin showcase" loading="lazy"></div><div class="fx-card-body"><div><h3>Butterly</h3><p>3D cookie tin · Experience</p></div><span class="fx-card-num">11</span></div></a>
-          <a class="fx-card more" href="templates.html"><div><h3>See them all<br>in the gallery →</h3><span>DESKTOP + MOBILE PREVIEWS</span></div></a>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="pixel-wrap pixel-hero-grid">
+        <div class="pixel-hero-copy">
+          <a class="hero-chip" href="projects/butterly/"><span class="hero-chip-tag">NEW</span><span>Butterly, a spinning 3D cookie tin</span><svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a>
+          <div class="pixel-wordmark-wrap"><svg id="pixel-wordmark" role="img" aria-label="Fidgetry" viewBox="0 0 678 112"><text x="0" y="91" font-family="Silkscreen,monospace" font-size="104" fill="currentColor">fidgetry</text></svg><img class="wordmark-cursor" src="assets/pixel/cursor.svg" width="40" height="48" alt="" aria-hidden="true"></div>
+          <h1 id="hero-title"><span class="fx-split"><span style="--i:0">Websites with a</span></span> <span class="fx-split"><span style="--i:1">little more <em>life.</em></span></span></h1>
+          <p class="hero-lead">Colourful interfaces, small interactions and web experiments with a personality of their own. Every one of them is meant to be poked.</p>
+          <div class="pixel-hero-actions">
+            <a class="pixel-button pixel-button-lime" href="templates.html" data-magnetic><svg aria-hidden="true"><use href="assets/pixel/icons.svg#grid"/></svg> Browse the templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a>
+            <a class="pixel-button pixel-button-ghost" href="#collection">See the collection</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Live templates</dt><dd data-count="11">11</dd></div>
+            <div><dt>Categories</dt><dd data-count="3">3</dd></div>
+            <div><dt>Boring pages</dt><dd>0</dd></div>
+          </dl>
         </div>
-        <div class="pixel-wrap fx-scrollhint" aria-hidden="true"><span>SCROLL</span><span class="bar"><i></i></span><span>11 / 11</span></div>
+
+        <div class="hero-art-block" data-reveal="right">
+          <div class="home-playground pixel-window" id="playground">
+            <div class="pixel-window-bar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-url">fidgetry.playground</span><span class="window-live"><i></i> LIVE</span></div>
+            <div id="motion-stage" class="motion-stage" data-mode="daylight" data-paused="false">
+              <img class="hero-world" src="assets/pixel/hero-world.svg" width="900" height="600" alt="An original pixel world: a floating browser, tiny platforms, a planet, and colourful little characters">
+              <div class="scene-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <button class="scene-mascot" type="button" data-mascot aria-label="Make Dot jump; drag to move"><img src="assets/pixel/dot.svg" width="92" height="92" alt="Dot, the lime pixel robot"></button>
+              <span class="stage-prompt">SMALL WORLD. BIG CLICK ENERGY.</span>
+              <span class="stage-coordinate" aria-hidden="true">X <b data-coordinate-x>128</b> / Y <b data-coordinate-y>064</b></span>
+            </div>
+            <div class="scene-controls">
+              <div class="scene-mode" role="group" aria-label="Playground lighting"><button type="button" data-scene-mode="daylight" aria-pressed="true"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#sun"/></svg> Day</button><button type="button" data-scene-mode="dusk" aria-pressed="false"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg> Night</button></div>
+              <button type="button" class="scene-pause" data-motion-toggle aria-pressed="false" aria-label="Pause playground animation"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#pause"/></svg><span>Pause</span></button>
+              <button type="button" class="scene-burst" data-burst><svg aria-hidden="true"><use href="assets/pixel/icons.svg#spark"/></svg> A little chaos</button>
+            </div>
+          </div>
+          <p class="pixel-hint"><kbd>drag</kbd> Dot around <span aria-hidden="true">·</span> <kbd>click</kbd> to jump <span aria-hidden="true">·</span> <kbd>←→</kbd> to nudge</p>
+        </div>
       </div>
     </section>
 
-    <section class="home-bits pixel-wrap" aria-labelledby="bits-title" data-stagger><div class="bits-heading" data-reveal><span class="pixel-eyebrow">A FEW THINGS WE BELIEVE IN</span><h2 id="bits-title">Good design.<br>A playful streak.</h2></div><div class="bit-item" data-reveal data-tilt><span class="bit-num">01</span><div class="bit-icon bit-lime"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#cursor"/></svg></div><h3>Made to respond.</h3><p>A hover, a click, a tiny surprise. The little things make a page feel alive.</p></div><div class="bit-item" data-reveal data-tilt><span class="bit-num">02</span><div class="bit-icon bit-sky"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#expand"/></svg></div><h3>The whole picture.</h3><p>The templates have their own home, with complete previews you can try in place.</p></div><div class="bit-item" data-reveal data-tilt><span class="bit-num">03</span><div class="bit-icon bit-coral"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#code"/></svg></div><h3>Always exploring.</h3><p>Draw it. Build it. See what happens. Leave a little room for something unexpected.</p></div></section>
+    <!-- ============ TICKER ============ -->
+    <div class="fx-tickers" aria-hidden="true">
+      <div class="pixel-ticker"><div><span>BUILT TO MOVE</span><b>✦</b><span>A LITTLE UNEXPECTED</span><b>✦</b><span>POKE IT</span><b>✦</b><span>DRAG IT</span><b>✦</b><span>CURSOR FRIENDLY</span><b>✦</b><span>SMALL PIXELS. BIG IDEAS.</span><b>✦</b><span>BUILT TO MOVE</span><b>✦</b><span>A LITTLE UNEXPECTED</span><b>✦</b><span>POKE IT</span><b>✦</b><span>DRAG IT</span><b>✦</b><span>CURSOR FRIENDLY</span><b>✦</b><span>SMALL PIXELS. BIG IDEAS.</span><b>✦</b></div></div>
+    </div>
 
-    <section class="pixel-home-cta pixel-wrap" data-reveal="pop"><img src="assets/pixel/spark.svg" width="64" height="64" alt="" aria-hidden="true"><div><span class="pixel-eyebrow">CURIOUS WHAT ELSE IS HERE?</span><h2>A whole other world<br>on the next page.</h2></div><a class="pixel-button pixel-button-lime" href="templates.html" data-magnetic>Explore templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a></section>
+    <!-- ============ COLLECTION ============ -->
+    <section id="collection" class="fx-collection" aria-labelledby="collection-title">
+      <div class="pixel-wrap">
+        <div class="section-head">
+          <div><span class="pixel-eyebrow"><i class="square-status"></i> The collection / 11 live pieces</span><h2 id="collection-title">Eleven tiny worlds, <em>all of them pokeable.</em></h2></div>
+          <div class="section-head-side"><p>Every card opens the real, working thing. No mockups, no screenshots pretending to be sites.</p>
+            <div class="collection-filters" role="group" aria-label="Filter the collection">
+              <button type="button" data-collection-filter="all" aria-pressed="true">All <span>11</span></button><button type="button" data-collection-filter="hero" aria-pressed="false">Heroes <span>04</span></button><button type="button" data-collection-filter="template" aria-pressed="false">Templates <span>05</span></button><button type="button" data-collection-filter="3d" aria-pressed="false">3D <span>02</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="fx-track" data-stagger>
+          <a class="fx-card" data-kind="template" href="projects/aki/"><div class="fx-card-media"><img src="assets/previews/aki.webp" alt="AKI — living autumn landscape" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">01</span></div><div class="fx-card-body"><div><h3>AKI</h3><p>A living autumn landscape with daylight, dusk and wind.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="hero" href="projects/grotto/"><div class="fx-card-media"><img src="assets/previews/grotto.webp" alt="Grotto — flowing water hero" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">02</span></div><div class="fx-card-body"><div><h3>Grotto</h3><p>A secluded cave with flowing water and ambient sound.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="hero" href="projects/skardu/"><div class="fx-card-media"><img src="assets/previews/skardu.webp" alt="Skardu — rose-tinted mountains" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">03</span></div><div class="fx-card-body"><div><h3>Skardu</h3><p>Rose-tinted peaks, layered scenery and changing light.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="hero" href="projects/arcade/"><div class="fx-card-media"><img src="assets/previews/arcade.webp" alt="SlowPlay — forest-green pixel hero" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">04</span></div><div class="fx-card-body"><div><h3>SlowPlay</h3><p>Forest-green pixels and a living, animated backdrop.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="3d" href="projects/kharpocho/"><div class="fx-card-media"><img src="assets/previews/kharpocho.webp" alt="Kharpocho Explorer — 3D fort" loading="lazy" width="1440" height="900"><span class="fx-card-tag">3D</span><span class="fx-card-num">05</span></div><div class="fx-card-body"><div><h3>Kharpocho</h3><p>Orbit the fort, follow the ridge or take a free flight.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="template" href="projects/raah/"><div class="fx-card-media"><img src="assets/previews/raah.webp" alt="RAAH — spatial fitting room" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">06</span></div><div class="fx-card-body"><div><h3>RAAH</h3><p>A floating garment arc with model scan transitions.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="template" href="projects/mehr/"><div class="fx-card-media"><img src="assets/previews/mehr.webp" alt="MEHR — fashion runway" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">07</span></div><div class="fx-card-body"><div><h3>MEHR</h3><p>Six receding looks with a synchronized product sidebar.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="hero" href="projects/offcut/"><div class="fx-card-media"><img src="assets/previews/offcut.webp" alt="Offcut — streetwear clothing-rail hero" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">08</span></div><div class="fx-card-body"><div><h3>Offcut</h3><p>Ten garments on a chrome rail that swing forward in 3D.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="template" href="projects/try-the-look/"><div class="fx-card-media"><img src="assets/previews/try-the-look.webp" alt="Try the Look — editorial runway" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">09</span></div><div class="fx-card-body"><div><h3>Try the Look</h3><p>Shoppable look panels, zoomable hotspots and a styling bag.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="template" href="projects/tarrow/"><div class="fx-card-media"><img src="assets/previews/tarrow.webp" alt="TARROW — Work '26 menswear lookbook" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">10</span></div><div class="fx-card-body"><div><h3>TARROW</h3><p>A canvas workwear lookbook with depth-layered looks.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card" data-kind="3d" href="projects/butterly/"><div class="fx-card-media"><img src="assets/previews/butterly.webp" alt="Butterly — 3D butter cookie tin showcase" loading="lazy" width="1440" height="900"><span class="fx-card-tag">3D</span><span class="fx-card-num">11</span></div><div class="fx-card-body"><div><h3>Butterly</h3><p>A spinning 3D cookie tin you can customize live.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <a class="fx-card more" href="templates.html"><div class="more-inner"><img src="assets/pixel/spark.svg" width="44" height="44" alt="" aria-hidden="true"><h3>See them all in the gallery</h3><p>Desktop and mobile previews you can play with in place.</p><span class="more-cta">Open the gallery <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEET DOT ============ -->
+    <section id="meet-dot" class="meet-dot-section pixel-wrap" aria-labelledby="dot-title">
+      <div class="dot-intro" data-reveal="left">
+        <span class="pixel-eyebrow"><i class="square-status"></i> The resident pixel / No. 001</span>
+        <h2 id="dot-title">Meet Dot. A small square with <em>big plans.</em></h2>
+        <p>Part cursor companion, part tiny troublemaker. Dot was drawn for this little corner of the web. Poke, drag, or leave it a moment and watch it do its thing.</p>
+        <div class="dot-intro-actions"><a class="pixel-button pixel-button-ink" href="#playground">Go give Dot a nudge <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a></div>
+      </div>
+      <div class="dot-passport" data-reveal="right">
+        <div class="passport-heading"><span class="passport-title">Official pixel personnel</span><span class="pixel-stamp">100%<br>CURIOUS</span></div>
+        <div class="gif-habitat">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pixel/dot-still.svg"><img id="hero-gif" src="assets/pixel/dot-hop.gif" data-animation-src="assets/pixel/dot-hop.gif" width="320" height="240" alt="Dot blinks, squishes, and hops in a looping pixel animation" loading="lazy"></picture>
+          <span class="dot-bubble" data-dot-bubble role="status" aria-live="polite">Hello, human.</span>
+          <button type="button" class="dot-wave" data-dot-wave>Say hi to Dot</button>
+        </div>
+        <div class="passport-detail">
+          <h3>DOT <span>ID · FDG-001</span></h3>
+          <ul class="dot-stats" aria-label="Dot's stats">
+            <li style="--v:10"><span>Curiosity</span><b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><em>10/10</em></li>
+            <li style="--v:8"><span>Bounce</span><b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><em>8/10</em></li>
+            <li style="--v:3"><span>Patience</span><b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><em>3/10</em></li>
+          </ul>
+          <dl><div><dt>Likes</dt><dd>Curious cursors</dd></div><div><dt>Role</dt><dd>A little extra life</dd></div><div><dt>Mood</dt><dd><i class="square-status"></i> Ready to play</dd></div></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRINCIPLES ============ -->
+    <section class="home-bits pixel-wrap" aria-labelledby="bits-title">
+      <div class="section-head" data-reveal>
+        <div><span class="pixel-eyebrow"><i class="square-status"></i> A few things we believe in</span><h2 id="bits-title">Good design, <em>with a playful streak.</em></h2></div>
+      </div>
+      <div class="bits-grid" data-stagger>
+        <article class="bit-item bit-lime" data-reveal data-tilt><span class="bit-num">01</span><div class="bit-icon"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#cursor"/></svg></div><h3>Made to respond.</h3><p>A hover, a click, a tiny surprise. The little things are what make a page feel alive.</p></article>
+        <article class="bit-item bit-sky" data-reveal data-tilt><span class="bit-num">02</span><div class="bit-icon"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#expand"/></svg></div><h3>The whole picture.</h3><p>Templates get their own gallery, with complete previews you can try in place.</p></article>
+        <article class="bit-item bit-pink" data-reveal data-tilt><span class="bit-num">03</span><div class="bit-icon"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#code"/></svg></div><h3>Always exploring.</h3><p>Draw it. Build it. See what happens. Leave a little room for something unexpected.</p></article>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="pixel-home-cta pixel-wrap" data-reveal="pop" aria-labelledby="cta-title">
+      <img src="assets/pixel/spark.svg" width="64" height="64" alt="" aria-hidden="true">
+      <div><span class="pixel-eyebrow">Curious what else is here?</span><h2 id="cta-title">A whole other world on the next page.</h2></div>
+      <a class="pixel-button pixel-button-lime" href="templates.html" data-magnetic>Explore templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a>
+    </section>
   </main>
-  <footer class="pixel-wrap">
-    <div class="fx-bigmark" aria-hidden="true"><span>F</span><span>I</span><span>D</span><span>G</span><span>E</span><span>T</span><span>R</span><span>Y</span></div>
-    <div class="pixel-footer"><a class="pixel-brand" href="./"><img src="assets/pixel/fidgetry-mark.svg" width="28" height="28" alt=""><span>fidgetry</span></a><span>MADE BY WAQAR. MADE TO BE FIDGETED WITH.</span><a href="#top">Back to top ↑</a></div>
+
+  <footer class="site-footer">
+    <div class="pixel-wrap">
+      <div class="fx-bigmark" aria-hidden="true"><span>F</span><span>I</span><span>D</span><span>G</span><span>E</span><span>T</span><span>R</span><span>Y</span></div>
+      <div class="pixel-footer">
+        <div class="footer-about"><a class="pixel-brand" href="./"><img src="assets/pixel/fidgetry-mark.svg" width="28" height="28" alt=""><span>fidgetry</span></a><p>Made by Waqar. A small home for websites that are made to be fidgeted with.</p></div>
+        <div class="footer-col"><h2>Explore</h2><ul><li><a href="#collection">Collection</a></li><li><a href="templates.html">Templates</a></li><li><a href="#playground">Playground</a></li></ul></div>
+        <div class="footer-col"><h2>Elsewhere</h2><ul><li><a href="https://github.com/Waqar-743" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="#meet-dot">Say hi to Dot</a></li></ul></div>
+      </div>
+      <div class="footer-base"><span>© Fidgetry · Small pixels. Big ideas.</span><a href="#top">Back to top ↑</a></div>
+    </div>
   </footer>
 </body>
 </html>

@@ -27,6 +27,9 @@
     tarrow: { tags: 'workwear · lookbook', text: 'Six canvas workwear looks with depth transitions and piece panels.' },
     butterly: { tags: '3D · product tin', text: 'A spinning 3D butter-cookie tin with live customization and turntable controls.' }
   };
+  const kindOf = name => ({'Hero Sections':'hero','Templates':'template','3D Experiences':'3d','Websites':'web'}[name] || 'other');
+  const header = document.querySelector('.pixel-header');
+  window.addEventListener('scroll', () => header?.classList.toggle('is-scrolled', scrollY > 15), { passive: true });
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
   let category = 'All work';
   let previewMode = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'live';
@@ -81,7 +84,7 @@
       const article = document.createElement('article');
       const caption = captions[project.slug];
       article.className = 'project-card'; article.id = project.slug; article.dataset.projectSlug = project.slug; article.dataset.testid = 'project-card';
-      article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-preview-width="1440" data-preview-height="900" data-preview-open="true"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span>${escape(caption.tags)}</span></div><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
+      article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-preview-width="1440" data-preview-height="900" data-preview-open="true"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
       return article;
     }));
     window.FramefolioPreviews?.refresh();
